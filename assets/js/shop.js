@@ -31,7 +31,7 @@
      *   Alpine: hashView             one view at a time, kept in the URL hash
      */
 
-    const money = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'USD' });
+    const money = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
     const words = (value) =>
         String(value ?? '')
             .split(/\s+/)

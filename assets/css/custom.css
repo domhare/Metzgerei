@@ -5,3 +5,10 @@
  *  tie. Every template update ships this file empty: keep your copy
  *  when you update.
  * ================================================================ */
+
+/* Kleine Laptops: Menue etwas enger, damit der Warenkorb rechts Platz hat */
+@media (min-width: 1024px) and (max-width: 1199px) {
+    .site-header .nav-links { gap: 0; }
+    .site-header .nav-link { font-size: 0.9375rem; padding-inline: 0.4rem; }
+    .site-header .custom-nav-action { padding-inline: 1rem; }
+}
