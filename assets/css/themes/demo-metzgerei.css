@@ -12,13 +12,11 @@
  *  Your own CSS goes in custom.css, which loads after this file.
  * ================================================================ */
 
-/* Body, heading and code fonts (Google Fonts). Change a family here, then
-   name it in --font-sans / --font-heading below. Keep JetBrains Mono in
-   the URL: code blocks use it (--font-mono). This @import must stay the
-   first rule in the file. Each page also preloads this URL in its <head>
-   (the <link data-theme-fonts> line) so the fonts arrive sooner: after
-   changing it here, replace it in the pages too, or delete that line. */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+/* Body, heading and code fonts, stored locally: the files are in assets/fonts,
+   the @font-face rules in assets/css/fonts.css. To change a family, add it
+   there, then name it in --font-sans / --font-heading below. This @import
+   must stay the first rule in the file. */
+@import url("../fonts.css");
 
 /* Dark scheme: take ONE of these two lines out of this comment.
 @import url("../dark.css");                                  the whole site dark
@@ -80,8 +78,8 @@
     /* Stylesheets of the accent fonts, fetched only on pages that use them.
        Change a family above and its URL here together. Set one to "" to
        load nothing, e.g. when that font is a system font. */
-    --font-serif-src:    "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap";
-    --font-tertiary-src: "https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800;900&display=swap";
+    --font-serif-src:    "";
+    --font-tertiary-src: "";
 
     /* Headings and buttons */
     --heading-weight:     600;        /* 500–700: Newsreader loads 500–700 above */

@@ -13,6 +13,13 @@
     .site-header .custom-nav-action { padding-inline: 1rem; }
 }
 
+/* Handys: Logo und Abstaende kleiner, damit der Menue-Knopf im Bild bleibt */
+@media (max-width: 479px) {
+    .site-header .navbar-inner { gap: 0.5rem; padding-inline: 1rem; }
+    .site-header .brand-logo { height: auto; width: clamp(6.5rem, 33vw, 9rem); }
+    .site-header .nav-actions { gap: 0; }
+}
+
 /* Impressum und Datenschutz */
 .legal-title { margin: 1.25rem 0 0; font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.5rem); line-height: 1; }
 .legal-text { max-width: 46rem; margin-top: 2.5rem; line-height: 1.7; overflow-wrap: break-word; }
