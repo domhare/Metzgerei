@@ -31,7 +31,7 @@
      *   Alpine: hashView             one view at a time, kept in the URL hash
      */
 
-    const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    const money = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'USD' });
     const words = (value) =>
         String(value ?? '')
             .split(/\s+/)
@@ -44,14 +44,14 @@
         wrong; a page's own productFilter({ labels }) entries win over these. */
     const FACET_LABELS = {
         magsafe: 'MagSafe',
-        'power-banks': 'Power Banks',
-        'tablet-accessories': 'Tablet Accessories',
-        'fast-charge': 'Fast charging',
+        'power-banks': 'Powerbanks',
+        'tablet-accessories': 'Tablet-Zubehör',
+        'fast-charge': 'Schnellladen',
         'usb-c': 'USB-C',
-        'water-resistant': 'Water resistant',
-        s: 'Compact phone',
-        m: 'Standard phone',
-        l: 'Plus / Ultra phone',
+        'water-resistant': 'Wasserabweisend',
+        s: 'Kompaktes Smartphone',
+        m: 'Standard-Smartphone',
+        l: 'Plus-/Ultra-Smartphone',
         xl: 'Tablet',
         core: 'Framo Core',
         pro: 'Framo Pro',
@@ -496,8 +496,8 @@
                     chips.push({ key: 'features', value: v, label: this.label(v) }),
                 );
                 if (this.rating) chips.push({ key: 'rating', label: `${this.rating}★ & up` });
-                if (this.inStock) chips.push({ key: 'inStock', label: 'In stock' });
-                if (this.onSale) chips.push({ key: 'onSale', label: 'On sale' });
+                if (this.inStock) chips.push({ key: 'inStock', label: 'Auf Lager' });
+                if (this.onSale) chips.push({ key: 'onSale', label: 'Im Angebot' });
                 return chips;
             },
 
@@ -744,17 +744,17 @@
                 const c = this.code.trim().toUpperCase();
                 if (!c) {
                     this.couponOk = false;
-                    this.couponMsg = 'Enter a coupon code.';
+                    this.couponMsg = 'Bitte geben Sie einen Gutscheincode ein.';
                     return;
                 }
                 if (this.coupons[c] === undefined) {
                     this.couponOk = false;
-                    this.couponMsg = `“${c}” isn’t a valid code.`;
+                    this.couponMsg = `„${c}“ ist kein gültiger Code.`;
                     return;
                 }
                 this.applied = c;
                 this.couponOk = true;
-                this.couponMsg = `${c} applied — ${Math.round(this.coupons[c] * 100)}% off.`;
+                this.couponMsg = `${c} eingelöst — ${Math.round(this.coupons[c] * 100)} % Rabatt.`;
                 this.code = '';
             },
 

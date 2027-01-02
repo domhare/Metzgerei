@@ -98,18 +98,18 @@
             if (el.dataset.error) return el.dataset.error;
             const v = el.validity;
             if (v.valueMissing) {
-                if (el.type === 'email') return 'Please enter your email address.';
-                if (el.type === 'checkbox') return 'Please check this box to continue.';
-                return 'This field is required.';
+                if (el.type === 'email') return 'Bitte geben Sie Ihre E-Mail-Adresse ein.';
+                if (el.type === 'checkbox') return 'Bitte setzen Sie das Häkchen, um fortzufahren.';
+                return 'Dieses Feld ist erforderlich.';
             }
             if (v.typeMismatch) {
-                if (el.type === 'email') return 'Enter a valid email address.';
-                if (el.type === 'url') return 'Enter a valid URL.';
-                return 'Please enter a valid value.';
+                if (el.type === 'email') return 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+                if (el.type === 'url') return 'Bitte geben Sie eine gültige URL ein.';
+                return 'Bitte geben Sie einen gültigen Wert ein.';
             }
-            if (v.patternMismatch) return el.title || 'Please match the requested format.';
-            if (v.tooShort) return `Please use at least ${el.minLength} characters.`;
-            if (v.tooLong) return `Please use at most ${el.maxLength} characters.`;
+            if (v.patternMismatch) return el.title || 'Bitte halten Sie das vorgegebene Format ein.';
+            if (v.tooShort) return `Bitte verwenden Sie mindestens ${el.minLength} Zeichen.`;
+            if (v.tooLong) return `Bitte verwenden Sie höchstens ${el.maxLength} Zeichen.`;
             return el.validationMessage;
         },
         check(el) {
@@ -376,7 +376,7 @@
             return Object.values(this.rules).filter(Boolean).length;
         },
         get label() {
-            return this.value ? ['Too weak', 'Weak', 'Fair', 'Good', 'Strong'][this.score] : '';
+            return this.value ? ['Zu schwach', 'Schwach', 'Mittel', 'Gut', 'Stark'][this.score] : '';
         },
     });
 
@@ -846,13 +846,13 @@
      */
     const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const WEEKDAY_NAMES = [
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday',
+        'Sonntag',
+        'Montag',
+        'Dienstag',
+        'Mittwoch',
+        'Donnerstag',
+        'Freitag',
+        'Samstag',
     ];
     const hoursLabel = (t, format) => {
         if (format !== '12h') return t;
@@ -899,20 +899,20 @@
             const [from, to] = (week[this.day] || '').split('-');
             this.open = !!from && now >= mins(from) && now < mins(to);
             if (this.open) {
-                this.label = `Open now · until ${hoursLabel(to, format)}`;
+                this.label = `Jetzt geöffnet · bis ${hoursLabel(to, format)}`;
                 return;
             }
             if (from && now < mins(from)) {
-                this.label = `Closed · opens at ${hoursLabel(from, format)}`;
+                this.label = `Geschlossen · öffnet um ${hoursLabel(from, format)}`;
                 return;
             }
             for (let i = 1; i <= 7; i++) {
                 const d = (this.day + i) % 7;
                 if (!week[d]) continue;
-                this.label = `Closed · opens ${i === 1 ? 'tomorrow' : WEEKDAY_NAMES[d]} ${hoursLabel(week[d].split('-')[0], format)}`;
+                this.label = `Geschlossen · öffnet ${i === 1 ? 'morgen' : WEEKDAY_NAMES[d]} ${hoursLabel(week[d].split('-')[0], format)}`;
                 return;
             }
-            this.label = 'Closed';
+            this.label = 'Geschlossen';
         },
         isToday(from, to = from) {
             return this.day >= from && this.day <= to;
@@ -1353,7 +1353,7 @@
 
             button.classList.add('is-copied');
             if (icon) icon.className = 'ph-bold ph-check';
-            if (label) label.textContent = button.dataset.copyDone ?? 'Copied';
+            if (label) label.textContent = button.dataset.copyDone ?? 'Kopiert';
 
             const timer = setTimeout(() => pending.get(button)?.(), HOLD);
             pending.set(button, () => {
@@ -1781,7 +1781,7 @@
                 toggle.setAttribute('aria-expanded', String(open));
                 toggle.setAttribute(
                     'aria-label',
-                    open ? 'Close navigation menu' : 'Open navigation menu',
+                    open ? 'Navigationsmenü schließen' : 'Navigationsmenü öffnen',
                 );
             };
 
@@ -3935,7 +3935,7 @@ ${inner}        </div>
     // visitor's browser is configured — a page that reads "1,284 reviews" in its
     // own sentence must not print "1.284" in the counter beside it.
     const format = (n, decimals = 0) =>
-        n.toLocaleString('en-US', {
+        n.toLocaleString('de-DE', {
             minimumFractionDigits: decimals,
             maximumFractionDigits: decimals,
         });
@@ -4542,7 +4542,7 @@ ${inner}        </div>
             }
 
             if (cooperative) {
-                el.dataset.mapHint ??= 'Use two fingers to move the map';
+                el.dataset.mapHint ??= 'Karte mit zwei Fingern bewegen';
                 let timer;
                 el.addEventListener(
                     'touchmove',
@@ -4691,14 +4691,14 @@ ${inner}        </div>
         const link = safeUrl(post.permalink, '#');
 
         // Trim caption to ~100 chars; strip newlines; fall back to prompt or default
-        const rawCaption = (post.caption || post.prompt || 'Instagram photo')
+        const rawCaption = (post.caption || post.prompt || 'Instagram-Foto')
             .replace(/[\r\n]+/g, ' ')
             .trim();
         const alt = rawCaption.length > 100 ? `${rawCaption.slice(0, 97)}…` : rawCaption;
 
         return [
             `<a class="img-frame img-frame-rounded img-frame-zoom img-frame-overlay-dark img-frame-overlay-fade"`,
-            `   href="${escapeAttr(link)}" target="_blank" rel="noopener" aria-label="View on Instagram">`,
+            `   href="${escapeAttr(link)}" target="_blank" rel="noopener" aria-label="Auf Instagram ansehen">`,
             `  <img src="${escapeAttr(thumb)}" alt="${escapeAttr(alt)}" loading="lazy">`,
             `  <div class="img-frame-overlay">`,
             `    <div class="img-frame-icons">`,
