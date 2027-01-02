@@ -191,7 +191,7 @@
                         <!-- Edit: the label, the link, the hours line -->
                         <div class="nav-panel-cta grid gap-3 mt-6">
                             <a href="demo-cafe-1-menu.html#order" class="btn btn-primary justify-center">Vorbestellen <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
-                            <p class="m-0 text-center text-[0.9375rem] text-text-soft">Mo–Fr 8–18 Uhr · Sa 7–13 Uhr</p>
+                            <p class="m-0 text-center text-[0.9375rem] text-text-soft">Mo–Do 7:30–13 und 14:30–18 Uhr · Fr 7:30–18 Uhr · Sa 7:30–12 Uhr</p>
                         </div>
 
                     </div>
@@ -367,7 +367,7 @@
                         </div>
                         <div class="alert alert-success" x-show="sent" x-cloak role="status">
                             <i class="ph ph-check-circle alert-icon" aria-hidden="true"></i>
-                            <div class="alert-content"><span class="alert-title">Vielen Dank</span>Ihre Nachricht ist bei uns angekommen. Wir melden uns so bald wie möglich.</div>
+                            <div class="alert-content"><span class="alert-title">Noch nicht freigeschaltet</span>Ihre Angaben wurden nicht gesendet. Bitte rufen Sie uns an: 0821 43 63 90.</div>
                         </div>
                         <button type="submit" class="btn btn-primary btn-lg justify-self-start max-sm:w-full max-sm:justify-center">Nachricht senden</button>
                     </form>
@@ -375,24 +375,12 @@
                     <div class="grid gap-8" data-anim="fade-up" data-anim-delay="120">
                         <dl class="custom-facts custom-facts--wide m-0">
                             <div>
-                                <dt>Allgemein</dt>
-                                <dd><a href="mailto:info@metzgerei-schmid.example">info@metzgerei-schmid.example</a></dd>
-                            </div>
-                            <div>
-                                <dt>Partyservice</dt>
-                                <dd><a href="mailto:partyservice@metzgerei-schmid.example">partyservice@metzgerei-schmid.example</a></dd>
-                            </div>
-                            <div>
-                                <dt>Kurse</dt>
-                                <dd><a href="mailto:kurse@metzgerei-schmid.example">kurse@metzgerei-schmid.example</a></dd>
-                            </div>
-                            <div>
-                                <dt>Gastronomie</dt>
-                                <dd><a href="mailto:gastro@metzgerei-schmid.example">gastro@metzgerei-schmid.example</a></dd>
+                                <dt>E-Mail</dt>
+                                <dd><a href="mailto:mail@schmid-partyservice.de">mail@schmid-partyservice.de</a></dd>
                             </div>
                             <div>
                                 <dt>Telefon</dt>
-                                <dd><span>Telefonnummer folgt</span><span class="block text-[0.9375rem] text-text-soft">Mo–Fr 8–18 Uhr · Sa 7–13 Uhr</span></dd>
+                                <dd><a href="tel:+49821436390">0821 43 63 90</a><span class="block text-[0.9375rem] text-text-soft">Mo–Do 7:30–13 und 14:30–18 Uhr · Fr 7:30–18 Uhr · Sa 7:30–12 Uhr</span></dd>
                             </div>
                         </dl>
                         <div class="custom-case">
@@ -404,17 +392,16 @@
                 </div>
             </section>
 
-            <!-- STANDORT: Musterdaten. Hier Adresse, Telefon und Öffnungszeiten eintragen; eine Karte kann später ergänzt werden. -->
+            <!-- STANDORTE: Adresse, Telefon und Öffnungszeiten der beiden Läden -->
             <section id="cf-co-map" class="py-(--section-space) bg-soft" aria-labelledby="cf-co-map-title">
                 <div class="container grid gap-10 lg:grid-cols-2 lg:gap-16 lg:items-center">
                     <div>
                         <p class="eyebrow m-0" data-anim="fade-up">Unser Laden</p>
                         <h2 id="cf-co-map-title" class="mt-4 mb-0 text-[clamp(2.25rem,1.3rem+2.8vw,3.75rem)] leading-[1] tracking-[-0.02em] text-balance" data-anim="fade-up" data-anim-delay="80">Hier finden <span class="custom-soft">Sie uns.</span></h2>
                     </div>
-                    <ul class="m-0 p-0 list-none grid gap-6" role="list" data-anim="fade-up" data-anim-delay="140">
-                        <li><b class="font-heading text-[1.5rem] font-semibold text-text">Metzgerei Schmid</b><span class="block text-text-soft">Musterstraße 1, 12345 Musterstadt</span></li>
-                        <li><b class="font-heading text-[1.5rem] font-semibold text-text">Öffnungszeiten</b><span class="block text-text-soft">Montag bis Freitag 8–18 Uhr</span><span class="block text-text-soft">Samstag 7–13 Uhr</span></li>
-                        <li><b class="font-heading text-[1.5rem] font-semibold text-text">Mittagstisch</b><span class="block text-text-soft">Montag bis Freitag ab 11 Uhr</span></li>
+                    <ul class="m-0 p-0 list-none grid gap-8 sm:grid-cols-2" role="list" data-anim="fade-up" data-anim-delay="140">
+                        <li><b class="font-heading text-[1.5rem] font-semibold text-text">Stadtbergen</b><span class="block text-text-soft">Oberer Stadtweg 40</span><span class="block text-text-soft">86391 Stadtbergen</span><span class="block text-text-soft">Telefon <a href="tel:+49821436390">0821 43 63 90</a></span><span class="block text-text-soft">Fax 0821 43 89 00</span><span class="block text-text-soft">Mo–Do 7:30–13 und 14:30–18 Uhr</span><span class="block text-text-soft">Fr 7:30–18 Uhr</span><span class="block text-text-soft">Sa 7:30–12 Uhr</span></li>
+                        <li><b class="font-heading text-[1.5rem] font-semibold text-text">Leitershofen</b><span class="block text-text-soft">Brunnenplatz 3</span><span class="block text-text-soft">86391 Stadtbergen</span><span class="block text-text-soft">Telefon <a href="tel:+498214398298">0821 43 98 298</a></span><span class="block text-text-soft">Fax 0821 43 98 299</span><span class="block text-text-soft">Mo–Do 7:30–13 und 14:30–18 Uhr</span><span class="block text-text-soft">Fr 7:30–18 Uhr</span><span class="block text-text-soft">Sa 7:30–12 Uhr</span></li>
                     </ul>
                 </div>
             </section>
@@ -477,7 +464,7 @@
                     <div class="footer-stores-wrap">
                         <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 mb-8" data-anim="fade-up">
                             <h2 class="m-0 text-white text-[clamp(2rem,1.4rem+2vw,3rem)] leading-none">Kommen Sie vorbei oder bestellen Sie vor.</h2>
-                            <p class="m-0 text-[0.9375rem]">Mo–Fr 8–18 Uhr · Sa 7–13 Uhr</p>
+                            <p class="m-0 text-[0.9375rem]">Mo–Do 7:30–13 und 14:30–18 Uhr · Fr 7:30–18 Uhr · Sa 7:30–12 Uhr</p>
                         </div>
                         <ul class="footer-stores custom-footer-stores" data-anim-stagger="70" aria-label="Unsere Bereiche">
                             <li data-anim="fade-up">
@@ -487,7 +474,7 @@
                                         <a href="demo-cafe-1-cafes.html#williamsburg" class="footer-store-go" aria-label="Mehr zur Fleischtheke"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
                                     </div>
                                     <address class="footer-store-address">Frisches Fleisch und hausgemachte Wurst</address>
-                                    <p class="footer-store-hours">Mo–Fr 8–18 Uhr · Sa 7–13 Uhr</p>
+                                    <p class="footer-store-hours">Mo–Do 7:30–13 und 14:30–18 Uhr · Fr 7:30–18 Uhr · Sa 7:30–12 Uhr</p>
                                 </article>
                             </li>
                             <li data-anim="fade-up">
@@ -530,7 +517,7 @@
                             </a>
                             <h3 class="footer-shop-title mt-7 mb-0 text-[1.375rem]">Der Wochenplan, jeden Freitag.</h3>
                             <p class="footer-detail mt-2 mb-5 max-w-[38ch]">Mittagstisch, Angebote und Grilltipps für die nächste Woche. Eine E-Mail, mehr nicht.</p>
-                            <form action="#" method="post" class="flex flex-wrap gap-2 max-w-[28rem]" x-data="formValidate()" novalidate>
+                            <form action="#" method="post" class="flex flex-wrap gap-2 max-w-[28rem]" x-data="formValidate()" novalidate @submit.prevent>
                                 <label for="cf-footer-email" class="sr-only">E-Mail-Adresse</label>
                                 <input id="cf-footer-email" type="email" name="email" required autocomplete="email" placeholder="name@email.de" class="form-input form-input-pill flex-1 min-w-[12rem] custom-footer-input">
                                 <button type="submit" class="btn btn-primary">Anmelden</button>
@@ -582,6 +569,10 @@
             <div class="footer-bottom">
                 <div class="container footer-shop-bar py-7">
                     <span>&copy; 2027 Metzgerei Schmid · Metzgerei &amp; Partyservice</span>
+                    <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Rechtliches">
+                        <a href="impressum.html">Impressum</a>
+                        <a href="datenschutz.html">Datenschutz</a>
+                    </nav>
                     <ul class="pay-marks" aria-label="Zahlungsmöglichkeiten">
                         <li class="pay-mark"><i class="ph ph-credit-card" aria-hidden="true"></i><span>Karten</span></li>
                         <li class="pay-mark"><i class="ph ph-device-mobile" aria-hidden="true"></i><span>Mobiles Bezahlen</span></li>

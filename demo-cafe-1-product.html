@@ -191,7 +191,7 @@
                         <!-- Edit: the label, the link, the hours line -->
                         <div class="nav-panel-cta grid gap-3 mt-6">
                             <a href="demo-cafe-1-menu.html#order" class="btn btn-primary justify-center">Vorbestellen <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
-                            <p class="m-0 text-center text-[0.9375rem] text-text-soft">Mo–Fr 8–18 Uhr · Sa 7–13 Uhr</p>
+                            <p class="m-0 text-center text-[0.9375rem] text-text-soft">Mo–Do 7:30–13 und 14:30–18 Uhr · Fr 7:30–18 Uhr · Sa 7:30–12 Uhr</p>
                         </div>
 
                     </div>
@@ -675,7 +675,7 @@
                     <div class="footer-stores-wrap">
                         <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 mb-8" data-anim="fade-up">
                             <h2 class="m-0 text-white text-[clamp(2rem,1.4rem+2vw,3rem)] leading-none">Kommen Sie vorbei oder bestellen Sie vor.</h2>
-                            <p class="m-0 text-[0.9375rem]">Mo–Fr 8–18 Uhr · Sa 7–13 Uhr</p>
+                            <p class="m-0 text-[0.9375rem]">Mo–Do 7:30–13 und 14:30–18 Uhr · Fr 7:30–18 Uhr · Sa 7:30–12 Uhr</p>
                         </div>
                         <ul class="footer-stores custom-footer-stores" data-anim-stagger="70" aria-label="Unsere Bereiche">
                             <li data-anim="fade-up">
@@ -685,7 +685,7 @@
                                         <a href="demo-cafe-1-cafes.html#williamsburg" class="footer-store-go" aria-label="Mehr zur Fleischtheke"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
                                     </div>
                                     <address class="footer-store-address">Frisches Fleisch und hausgemachte Wurst</address>
-                                    <p class="footer-store-hours">Mo–Fr 8–18 Uhr · Sa 7–13 Uhr</p>
+                                    <p class="footer-store-hours">Mo–Do 7:30–13 und 14:30–18 Uhr · Fr 7:30–18 Uhr · Sa 7:30–12 Uhr</p>
                                 </article>
                             </li>
                             <li data-anim="fade-up">
@@ -728,7 +728,7 @@
                             </a>
                             <h3 class="footer-shop-title mt-7 mb-0 text-[1.375rem]">Der Wochenplan, jeden Freitag.</h3>
                             <p class="footer-detail mt-2 mb-5 max-w-[38ch]">Mittagstisch, Angebote und Grilltipps für die nächste Woche. Eine E-Mail, mehr nicht.</p>
-                            <form action="#" method="post" class="flex flex-wrap gap-2 max-w-[28rem]" x-data="formValidate()" novalidate>
+                            <form action="#" method="post" class="flex flex-wrap gap-2 max-w-[28rem]" x-data="formValidate()" novalidate @submit.prevent>
                                 <label for="cf-footer-email" class="sr-only">E-Mail-Adresse</label>
                                 <input id="cf-footer-email" type="email" name="email" required autocomplete="email" placeholder="name@email.de" class="form-input form-input-pill flex-1 min-w-[12rem] custom-footer-input">
                                 <button type="submit" class="btn btn-primary">Anmelden</button>
@@ -780,6 +780,10 @@
             <div class="footer-bottom">
                 <div class="container footer-shop-bar py-7">
                     <span>&copy; 2027 Metzgerei Schmid · Metzgerei &amp; Partyservice</span>
+                    <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Rechtliches">
+                        <a href="impressum.html">Impressum</a>
+                        <a href="datenschutz.html">Datenschutz</a>
+                    </nav>
                     <ul class="pay-marks" aria-label="Zahlungsmöglichkeiten">
                         <li class="pay-mark"><i class="ph ph-credit-card" aria-hidden="true"></i><span>Karten</span></li>
                         <li class="pay-mark"><i class="ph ph-device-mobile" aria-hidden="true"></i><span>Mobiles Bezahlen</span></li>

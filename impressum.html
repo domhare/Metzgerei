@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="de" data-demo="metzgerei">
+    <head>
+        <meta charset="UTF-8">
+        <script async src="assets/js/entrance.js"></script>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Impressum — Metzgerei Schmid</title>
+        <link rel="icon" href="assets/images/favicon.ico" sizes="16x16 32x32 48x48">
+        <link rel="apple-touch-icon" href="assets/media/logo/apple-touch-icon.png">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link rel="stylesheet" href="assets/css/icons.css">
+        <link rel="stylesheet" href="assets/css/app.css">
+        <link rel="stylesheet" href="assets/css/vendor.css">
+        <link rel="stylesheet" href="assets/css/shop.css">
+        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Newsreader:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" data-theme-fonts>
+        <link rel="stylesheet" href="assets/css/demos/demo-metzgerei.css">
+        <link rel="stylesheet" href="assets/css/themes/demo-metzgerei.css" data-theme-file>
+        <link rel="stylesheet" href="assets/css/custom.css">
+    </head>
+    <body>
+
+        <header class="site-header header-default header-cart" data-header>
+
+            <!-- Main navbar -->
+            <nav class="navbar" role="navigation" aria-label="Hauptnavigation">
+                <div class="navbar-inner container">
+
+                    <!-- Brand -->
+                    <a href="index.html" class="brand">
+
+                        <img class="brand-logo" src="assets/images/logob.svg" alt="Metzgerei Schmid" width="135" height="32" style="--logo-tint: url(#logo-tint-header)">
+
+                        <svg class="brand-tint" aria-hidden="true" focusable="false">
+                            <filter id="logo-tint-header" color-interpolation-filters="sRGB">
+                                <feFlood flood-color="currentColor" />
+                                <feComposite in2="SourceAlpha" operator="in" />
+                            </filter>
+                        </svg>
+
+                    </a>
+
+                    <!-- Desktop navigation links -->
+                    <ul class="nav-links" role="list">
+
+                        <!-- Café & Bakery menu - the <li> items of . Inner pages (later): menu, shop, product, subscriptions, catering, cafes, about, classes, wholesale, cart, contact -->
+
+                        <li>
+                            <a href="index.html" class="nav-link">Start</a>
+                        </li>
+
+                        <li>
+                            <a href="demo-cafe-1-menu.html" class="nav-link">Sortiment</a>
+                        </li>
+
+                        <!-- Shop - the shop mega (navbar.css .nav-megamenu): three priced columns, then the label card of the house blend. Prices sit in data-meta so the phone panel lists the names only. Edit: each item (name, price, link), the label card (name, notes, roast, price) -->
+                        <li class="nav-megamenu custom-mega">
+                            <button class="nav-link">
+                                Shop
+                                <i class="ph ph-caret-down transition-transform duration-200"></i>
+                            </button>
+                            <div class="megamenu-panel" data-lenis-prevent>
+                                <div class="megamenu-inner container">
+
+                                    <div class="megamenu-col">
+                                        <div class="megamenu-col-title">Pakete</div>
+                                        <a href="demo-cafe-1-product.html" class="megamenu-item" data-meta="18 €">Grillpaket</a>
+                                        <a href="demo-cafe-1-shop.html#ethiopia-guji" class="megamenu-item" data-meta="22 €">Bratenpaket</a>
+                                        <a href="demo-cafe-1-shop.html#colombia-huila" class="megamenu-item" data-meta="21 €">Vesperpaket</a>
+                                        <a href="demo-cafe-1-shop.html#decaf" class="megamenu-item" data-meta="19 €">Dosenwurst-Paket</a>
+                                        <a href="demo-cafe-1-subscriptions.html" class="megamenu-item" data-meta="15 % Rabatt">Wochenpaket</a>
+                                    </div>
+
+                                    <div class="megamenu-col">
+                                        <div class="megamenu-col-title">Partyservice</div>
+                                        <a href="demo-cafe-1-catering.html#pastry-platter" class="megamenu-item" data-meta="64 €">Wurst- &amp; Käseplatte</a>
+                                        <a href="demo-cafe-1-catering.html#coffee-box" class="megamenu-item" data-meta="55 €">Warmes Buffet ab 10 Personen</a>
+                                        <a href="demo-cafe-1-catering.html" class="megamenu-item" data-meta="48 Std. Vorlauf">Partyservice anfragen</a>
+                                    </div>
+
+                                    <div class="megamenu-col">
+                                        <div class="megamenu-col-title">Feinkost &amp; Geschenke</div>
+                                        <a href="demo-cafe-1-shop.html#gift-box" class="megamenu-item" data-meta="48 €">Geschenkkorb</a>
+                                        <a href="demo-cafe-1-shop.html#mug" class="megamenu-item" data-meta="24 €">Rinderrouladen</a>
+                                        <a href="demo-cafe-1-shop.html#tote" class="megamenu-item" data-meta="20 €">Gutschein</a>
+                                        <a href="demo-cafe-1-shop.html" class="megamenu-item custom-mega-all">Alles im Shop <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+
+                                    <!-- Label card - not a .megamenu-col, so the phone panel skips it -->
+                                    <a href="demo-cafe-1-product.html" class="custom-mega-label">
+                                        <span class="seal seal--still custom-mega-seal" aria-hidden="true">
+                                            <svg class="seal-ring" viewBox="0 0 100 100">
+                                                <defs>
+                                                    <path id="cf-mega-seal" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"></path>
+                                                </defs>
+                                                <text>
+                                                    <textPath href="#cf-mega-seal" startOffset="0%" textLength="232.5" lengthAdjust="spacing">Aus eigener Wurstküche · Schmid · </textPath>
+                                                </text>
+                                            </svg>
+                                            <i class="ph-fill ph-cow seal-icon"></i>
+                                        </span>
+                                        <span class="eyebrow">Grillpaket</span>
+                                        <span class="custom-mega-label-name">Grillpaket</span>
+                                        <span class="custom-notes" aria-label="Das ist drin">
+                                            <span style="--note: #5a3424">Bratwurst</span>
+                                            <span style="--note: #b3772f">Nackensteak</span>
+                                            <span style="--note: #e08a2b">Kräuterbutter</span>
+                                        </span>
+                                        <span class="custom-roast" data-roast="3" role="img" aria-label="Würzig, 3 von 5"><i></i><i></i><i></i><i></i><i></i></span>
+                                        <span class="custom-mega-label-foot">
+                                            <b class="tabular-nums">18 € <small>/ 2 Personen</small></b>
+                                            <span>Shop <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+                                        </span>
+                                    </a>
+
+                                </div>
+                            </div>
+                        </li>
+
+                        <li>
+                            <a href="demo-cafe-1-subscriptions.html" class="nav-link">Abo</a>
+                        </li>
+
+                        <li>
+                            <a href="demo-cafe-1-catering.html" class="nav-link">Partyservice</a>
+                        </li>
+
+                        <li>
+                            <a href="demo-cafe-1-cafes.html" class="nav-link">Laden</a>
+                        </li>
+
+                        <li class="nav-cascade custom-cascade">
+                            <button class="nav-link">
+                                Über uns
+                                <i class="ph ph-caret-down transition-transform duration-200"></i>
+                            </button>
+                            <div class="cascade-panel">
+                                <a href="demo-cafe-1-about.html" class="cascade-item">Unser Handwerk</a>
+                                <a href="demo-cafe-1-classes.html" class="cascade-item">Kurse</a>
+                                <a href="demo-cafe-1-wholesale.html" class="cascade-item">Gastronomie</a>
+                                <a href="demo-cafe-1-contact.html" class="cascade-item">Kontakt</a>
+                            </div>
+                        </li>
+
+                    </ul>
+
+                    <!-- Right-side actions -->
+                    <div class="nav-actions">
+
+                        <!-- Meta group - display:contents by default; header-stacked turns it into its own row. -->
+                        <div class="nav-meta">
+
+                        </div><!-- /.nav-meta -->
+
+                        <!-- Edit: the label, the link -->
+                        <a href="demo-cafe-1-menu.html#order" class="btn btn-primary custom-nav-action">Vorbestellen <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
+                        <!-- Shop actions - account, wishlist and cart on the menu row (header-shop); the cart opens the mini cart. The count comes from Alpine.store('cart') -->
+                        <div class="shop-actions" x-data>
+                            <a href="shop-account.html" class="shop-action shop-action--account" aria-label="Mein Konto"><i class="ph ph-user" aria-hidden="true"></i></a>
+                            <a href="shop-wishlist.html" class="shop-action shop-action--wishlist" aria-label="Merkliste, 2 Artikel"><i class="ph ph-heart" aria-hidden="true"></i><span class="shop-action-count">2</span></a>
+                            <button type="button" class="shop-action shop-action--cart" data-panel-toggle="cart" aria-expanded="false" aria-controls="mini-cart" :aria-label="'Warenkorb öffnen, ' + $store.cart.count + ' Artikel'" aria-label="Warenkorb öffnen, 4 Artikel">
+                                <i class="ph ph-handbag" aria-hidden="true"></i>
+                                <span class="shop-action-count" x-text="$store.cart.count" x-show="$store.cart.count">4</span>
+                            </button>
+                        </div>
+
+                        <!-- Menu toggle - mobile hamburger below 1024px; also the close button on header-overlay-menu / header-side-drawer -->
+                        <button class="hamburger" data-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Navigationsmenü öffnen">
+                            <i class="ph ph-list text-xl nav-toggle-open" aria-hidden="true"></i>
+                            <i class="ph ph-x text-xl nav-toggle-close" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Navigation panel - links are auto-generated by initMobileSync() in main.js -->
+                <!-- data-lenis-prevent: opts this scroll container out of Lenis smooth scrolling -->
+                <div id="mobile-nav" class="mobile-nav" data-mobile-nav data-lenis-prevent role="dialog" aria-modal="true" aria-label="Seitennavigation">
+
+                    <!-- Menu column - the scroll container -->
+                    <div class="nav-panel-menu">
+
+                        <!-- JS target: desktop nav items are injected here -->
+                        <div data-mobile-links></div>
+
+                        <!-- Mobile-only items: add or remove <a> elements here freely -->
+                        <!-- <a href="#" class="mobile-link" data-mobile-only>Exclusive Item</a> -->
+
+                        <!-- Edit: the label, the link, the hours line -->
+                        <div class="nav-panel-cta grid gap-3 mt-6">
+                            <a href="demo-cafe-1-menu.html#order" class="btn btn-primary justify-center">Vorbestellen <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
+                            <p class="m-0 text-center text-[0.9375rem] text-text-soft">Mo–Do 7:30–13 und 14:30–18 Uhr · Fr 7:30–18 Uhr · Sa 7:30–12 Uhr</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </nav>
+
+            <!--js reports the count to Alpine.store('cart')) with café lines; the cart page (demo-cafe-1-cart.html) holds the same three lines: keep both in step. Edit: each line (data-price, data-name, name, meta, quantity), the free-shipping threshold, the empty state, the links -->
+            <div id="mini-cart" class="mini-cart" data-panel="cart" data-panel-modal role="dialog" aria-modal="true" aria-labelledby="mini-cart-title">
+                <div class="mini-cart-panel" x-data="cartPage({ threshold: 100 })" x-effect="$store.cart.count = itemCount" @change="sync($event)" data-lenis-prevent>
+
+                    <div class="mini-cart-head">
+                        <h2 id="mini-cart-title" class="mini-cart-title">Ihr Warenkorb <span class="mini-cart-count" x-text="itemCount + ' Artikel'">4 Artikel</span></h2>
+                        <button type="button" class="modal-close" data-panel-close aria-label="Warenkorb schließen"><i class="ph ph-x" aria-hidden="true"></i></button>
+                    </div>
+
+                    <div class="mini-cart-body" x-show="!empty">
+                        <div class="shipping-meter" :class="{ 'is-complete': freeShipping }" :style="'--p:' + progress + '%'" style="--p: 82%">
+                            <p class="flex items-center gap-3">
+                                <i class="ph text-xl" :class="freeShipping ? 'ph-seal-check text-[var(--color-success)]' : 'ph-truck color-primary'" aria-hidden="true"></i>
+                                <span x-show="!freeShipping">Noch <strong x-text="money(remaining)">18,00 €</strong> bis zur <strong>kostenlosen Lieferung</strong></span>
+                                <span x-show="freeShipping" x-cloak><strong>Die Lieferung</strong> geht auf uns</span>
+                            </p>
+                            <div class="shipping-meter-track">
+                                <div class="shipping-meter-fill"></div>
+                            </div>
+                        </div>
+
+                        <ul class="mini-cart-list">
+                            <li class="mini-cart-item" data-cart-line="c1" data-price="18" data-name="Grillpaket" x-show="!line('c1').removed" x-transition.opacity.duration.300ms>
+                                <a href="demo-cafe-1-product.html" class="mini-cart-thumb" tabindex="-1" aria-hidden="true"><span class="custom-bag" style="--bag: var(--color-primary)"><span class="custom-bag-label">Grill</span></span></a>
+                                <div class="mini-cart-info">
+                                    <a href="demo-cafe-1-product.html" class="mini-cart-name">Grillpaket</a>
+                                    <p class="mini-cart-meta">Für 2 Personen · Abholung Freitag</p>
+                                    <div class="qty qty--sm">
+                                        <button type="button" class="qty-btn" data-step="-1" aria-label="Menge von Grillpaket verringern"><i class="ph ph-minus" aria-hidden="true"></i></button>
+                                        <input type="number" class="qty-input" name="cart[c1][qty]" value="2" min="0" max="10" aria-label="Menge von Grillpaket">
+                                        <button type="button" class="qty-btn" data-step="1" aria-label="Menge von Grillpaket erhöhen"><i class="ph ph-plus" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                                <div class="mini-cart-end">
+                                    <button type="button" class="cart-remove" @click="remove('c1')" aria-label="Grillpaket entfernen"><i class="ph ph-x" aria-hidden="true"></i></button>
+                                    <span class="mini-cart-price" x-text="money(line('c1').price * line('c1').qty)">36,00 €</span>
+                                </div>
+                            </li>
+                            <li class="mini-cart-item" data-cart-line="c2" data-price="22" data-name="Bratenpaket" x-show="!line('c2').removed" x-transition.opacity.duration.300ms>
+                                <a href="demo-cafe-1-shop.html#ethiopia-guji" class="mini-cart-thumb" tabindex="-1" aria-hidden="true"><span class="custom-bag" style="--bag: var(--color-accent)"><span class="custom-bag-label">Braten</span></span></a>
+                                <div class="mini-cart-info">
+                                    <a href="demo-cafe-1-shop.html#ethiopia-guji" class="mini-cart-name">Bratenpaket</a>
+                                    <p class="mini-cart-meta">Für 4 Personen · Abholung Samstag</p>
+                                    <div class="qty qty--sm">
+                                        <button type="button" class="qty-btn" data-step="-1" aria-label="Menge von Bratenpaket verringern"><i class="ph ph-minus" aria-hidden="true"></i></button>
+                                        <input type="number" class="qty-input" name="cart[c2][qty]" value="1" min="0" max="10" aria-label="Menge von Bratenpaket">
+                                        <button type="button" class="qty-btn" data-step="1" aria-label="Menge von Bratenpaket erhöhen"><i class="ph ph-plus" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                                <div class="mini-cart-end">
+                                    <button type="button" class="cart-remove" @click="remove('c2')" aria-label="Bratenpaket entfernen"><i class="ph ph-x" aria-hidden="true"></i></button>
+                                    <span class="mini-cart-price" x-text="money(line('c2').price * line('c2').qty)">22,00 €</span>
+                                </div>
+                            </li>
+                            <li class="mini-cart-item" data-cart-line="c3" data-price="24" data-name="Rinderrouladen" x-show="!line('c3').removed" x-transition.opacity.duration.300ms>
+                                <a href="demo-cafe-1-shop.html#mug" class="mini-cart-thumb" tabindex="-1" aria-hidden="true"><img src="assets/media/placeholder/1003x1000.svg" alt="" width="1003" height="1000"></a>
+                                <div class="mini-cart-info">
+                                    <a href="demo-cafe-1-shop.html#mug" class="mini-cart-name">Rinderrouladen</a>
+                                    <p class="mini-cart-meta">4 Stück, küchenfertig</p>
+                                    <div class="qty qty--sm">
+                                        <button type="button" class="qty-btn" data-step="-1" aria-label="Menge von Rinderrouladen verringern"><i class="ph ph-minus" aria-hidden="true"></i></button>
+                                        <input type="number" class="qty-input" name="cart[c3][qty]" value="1" min="0" max="10" aria-label="Menge von Rinderrouladen">
+                                        <button type="button" class="qty-btn" data-step="1" aria-label="Menge von Rinderrouladen erhöhen"><i class="ph ph-plus" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                                <div class="mini-cart-end">
+                                    <button type="button" class="cart-remove" @click="remove('c3')" aria-label="Rinderrouladen entfernen"><i class="ph ph-x" aria-hidden="true"></i></button>
+                                    <span class="mini-cart-price" x-text="money(line('c3').price * line('c3').qty)">24,00 €</span>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <!-- Undo the last removal -->
+                        <p class="mini-cart-undo" x-show="undoLine" x-cloak><span x-text="(undoLine?.name ?? '') + ' wurde entfernt.'"></span> <button type="button" @click="undo()">Rückgängig</button></p>
+                    </div>
+
+                    <!-- Empty -->
+                    <div class="mini-cart-empty" x-show="empty" x-cloak>
+                        <span class="mx-auto grid size-16 place-items-center rounded-full bg-soft text-3xl"><i class="ph ph-handbag" aria-hidden="true"></i></span>
+                        <p class="mt-5 text-lg font-semibold">Ihr Warenkorb ist leer</p>
+                        <p class="mt-1 text-soft">Noch nichts ausgesucht. Das Grillpaket ist ein guter Anfang.</p>
+                        <a href="demo-cafe-1-shop.html#coffee" class="btn btn-dark btn-pill mt-6">Pakete ansehen</a>
+                    </div>
+
+                    <div class="mini-cart-foot" x-show="!empty">
+                        <p class="mini-cart-subtotal"><span>Zwischensumme</span> <strong class="tabular-nums" x-text="money(subtotal)">82,00 €</strong></p>
+                        <p class="mini-cart-note"><i class="ph ph-lock-simple" aria-hidden="true"></i> Inkl. MwSt.; die Lieferung wird an der Kasse berechnet</p>
+                        <div class="mini-cart-buttons">
+                            <a href="demo-cafe-1-cart.html" class="btn btn-outline-dark btn-pill">Warenkorb ansehen</a>
+                            <a href="demo-cafe-1-cart.html#checkout" class="btn btn-dark btn-pill">Zur Kasse <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <main>
+            <section class="relative isolate overflow-clip" aria-labelledby="cf-page-title">
+                <div class="container pt-[clamp(2rem,1rem+3vw,4rem)]">
+                    <nav aria-label="Brotkrümelnavigation">
+                        <ol class="custom-crumb eyebrow m-0">
+                            <li><a href="index.html">Start</a></li>
+                            <li aria-current="page">Impressum</li>
+                        </ol>
+                    </nav>
+                    <h1 id="cf-page-title" class="legal-title">Impressum</h1>
+                    <p class="mt-5 mb-0 text-lg text-text-soft">Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)</p>
+                </div>
+            </section>
+            <section class="pb-(--section-space)">
+                <div class="container">
+                    <div class="legal-text">
+
+<h2>Anbieter</h2>
+<p>Robert Schmid<br>Metzgerei Schmid<br>Oberer Stadtweg 40<br>86391 Stadtbergen</p>
+<h2>Kontakt</h2>
+<p>Telefon: <a href="tel:+49821436390">0821 43 63 90</a><br>Telefax: 0821 43 89 00<br>E-Mail: <a href="mailto:mail@schmid-partyservice.de">mail@schmid-partyservice.de</a></p>
+<h2>Umsatzsteuer-Identifikationsnummer</h2>
+<p>Gemäß § 27a Umsatzsteuergesetz: DE 331 604 623</p>
+<h2>Redaktionell verantwortlich</h2>
+<p>Robert Schmid<br>Oberer Stadtweg 40<br>86391 Stadtbergen</p>
+<h2>Verbraucherstreitbeilegung</h2>
+<p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer site-footer--dark footer-shop-stores custom-footer">
+
+            <div class="footer-main">
+                <div class="container">
+
+                    <div class="footer-stores-wrap">
+                        <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 mb-8" data-anim="fade-up">
+                            <h2 class="m-0 text-white text-[clamp(2rem,1.4rem+2vw,3rem)] leading-none">Kommen Sie vorbei oder bestellen Sie vor.</h2>
+                            <p class="m-0 text-[0.9375rem]">Mo–Do 7:30–13 und 14:30–18 Uhr · Fr 7:30–18 Uhr · Sa 7:30–12 Uhr</p>
+                        </div>
+                        <ul class="footer-stores custom-footer-stores" data-anim-stagger="70" aria-label="Unsere Bereiche">
+                            <li data-anim="fade-up">
+                                <article class="footer-store">
+                                    <div class="footer-store-head">
+                                        <h3 class="footer-store-name">Fleischtheke</h3>
+                                        <a href="demo-cafe-1-cafes.html#williamsburg" class="footer-store-go" aria-label="Mehr zur Fleischtheke"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                    <address class="footer-store-address">Frisches Fleisch und hausgemachte Wurst</address>
+                                    <p class="footer-store-hours">Mo–Do 7:30–13 und 14:30–18 Uhr · Fr 7:30–18 Uhr · Sa 7:30–12 Uhr</p>
+                                </article>
+                            </li>
+                            <li data-anim="fade-up">
+                                <article class="footer-store">
+                                    <div class="footer-store-head">
+                                        <h3 class="footer-store-name">Imbiss</h3>
+                                        <a href="demo-cafe-1-cafes.html#park-slope" class="footer-store-go" aria-label="Mehr zum Imbiss"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                    <address class="footer-store-address">Leberkäse, Brötchen und Mittagstisch</address>
+                                    <p class="footer-store-hours">Mittagstisch ab 11 Uhr</p>
+                                </article>
+                            </li>
+                            <li data-anim="fade-up">
+                                <article class="footer-store">
+                                    <div class="footer-store-head">
+                                        <h3 class="footer-store-name">Partyservice</h3>
+                                        <a href="demo-cafe-1-cafes.html#fort-greene" class="footer-store-go" aria-label="Mehr zum Partyservice"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                    <address class="footer-store-address">Platten, Buffets und Spanferkel</address>
+                                    <p class="footer-store-hours">Nach Absprache</p>
+                                </article>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.9fr_repeat(3,1fr)]">
+
+                        <!-- The Friday letter -->
+                        <div class="md:col-span-3 lg:col-span-1" data-anim="fade-up">
+                            <a href="index.html" class="brand block">
+
+                                <img class="brand-logo" src="assets/images/logob.svg" alt="Metzgerei Schmid" width="135" height="32" style="--logo-tint: url(#logo-tint-footer)">
+
+                                <svg class="brand-tint" aria-hidden="true" focusable="false">
+                                    <filter id="logo-tint-footer" color-interpolation-filters="sRGB">
+                                        <feFlood flood-color="currentColor" />
+                                        <feComposite in2="SourceAlpha" operator="in" />
+                                    </filter>
+                                </svg>
+                            </a>
+                            <h3 class="footer-shop-title mt-7 mb-0 text-[1.375rem]">Der Wochenplan, jeden Freitag.</h3>
+                            <p class="footer-detail mt-2 mb-5 max-w-[38ch]">Mittagstisch, Angebote und Grilltipps für die nächste Woche. Eine E-Mail, mehr nicht.</p>
+                            <form action="#" method="post" class="flex flex-wrap gap-2 max-w-[28rem]" x-data="formValidate()" novalidate @submit.prevent>
+                                <label for="cf-footer-email" class="sr-only">E-Mail-Adresse</label>
+                                <input id="cf-footer-email" type="email" name="email" required autocomplete="email" placeholder="name@email.de" class="form-input form-input-pill flex-1 min-w-[12rem] custom-footer-input">
+                                <button type="submit" class="btn btn-primary">Anmelden</button>
+                            </form>
+                        </div>
+
+                        <nav class="footer-acc" x-data="{ open: false }" :class="open ? 'is-open' : 'is-shut'" aria-labelledby="cf-col-shop" data-anim="fade-up" data-anim-delay="80">
+                            <button type="button" class="footer-acc-toggle" id="cf-col-shop" @click="open = !open" :aria-expanded="open">Shop <i class="ph ph-plus footer-acc-caret" aria-hidden="true"></i></button>
+                            <div class="footer-acc-body">
+                                <ul class="footer-links footer-links--slide">
+                                    <li><a href="demo-cafe-1-shop.html#coffee">Pakete</a></li>
+                                    <li><a href="demo-cafe-1-subscriptions.html">Wochenpaket</a></li>
+                                    <li><a href="demo-cafe-1-shop.html#gift-box">Geschenkkorb</a></li>
+                                    <li><a href="demo-cafe-1-shop.html#gear">Feinkost &amp; Gutscheine</a></li>
+                                    <li><a href="demo-cafe-1-cart.html">Ihr Warenkorb</a></li>
+                                </ul>
+                            </div>
+                        </nav>
+
+                        <nav class="footer-acc" x-data="{ open: false }" :class="open ? 'is-open' : 'is-shut'" aria-labelledby="cf-col-visit" data-anim="fade-up" data-anim-delay="160">
+                            <button type="button" class="footer-acc-toggle" id="cf-col-visit" @click="open = !open" :aria-expanded="open">Besuch <i class="ph ph-plus footer-acc-caret" aria-hidden="true"></i></button>
+                            <div class="footer-acc-body">
+                                <ul class="footer-links footer-links--slide">
+                                    <li><a href="demo-cafe-1-menu.html">Theke &amp; Imbiss</a></li>
+                                    <li><a href="demo-cafe-1-menu.html#order">Vorbestellen</a></li>
+                                    <li><a href="demo-cafe-1-cafes.html">Unser Laden</a></li>
+                                    <li><a href="demo-cafe-1-catering.html">Partyservice</a></li>
+                                    <li><a href="demo-cafe-1-classes.html">Kurse</a></li>
+                                </ul>
+                            </div>
+                        </nav>
+
+                        <nav class="footer-acc" x-data="{ open: false }" :class="open ? 'is-open' : 'is-shut'" aria-labelledby="cf-col-about" data-anim="fade-up" data-anim-delay="240">
+                            <button type="button" class="footer-acc-toggle" id="cf-col-about" @click="open = !open" :aria-expanded="open">Metzgerei <i class="ph ph-plus footer-acc-caret" aria-hidden="true"></i></button>
+                            <div class="footer-acc-body">
+                                <ul class="footer-links footer-links--slide">
+                                    <li><a href="demo-cafe-1-about.html">Unser Handwerk</a></li>
+                                    <li><a href="demo-cafe-1-wholesale.html">Gastronomie</a></li>
+                                    <li><a href="demo-cafe-1-contact.html">Kontakt</a></li>
+                                    <li><a href="#">Instagram</a></li>
+                                </ul>
+                            </div>
+                        </nav>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="container footer-shop-bar py-7">
+                    <span>&copy; 2027 Metzgerei Schmid · Metzgerei &amp; Partyservice</span>
+                    <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Rechtliches">
+                        <a href="impressum.html">Impressum</a>
+                        <a href="datenschutz.html">Datenschutz</a>
+                    </nav>
+                    <ul class="pay-marks" aria-label="Zahlungsmöglichkeiten">
+                        <li class="pay-mark"><i class="ph ph-credit-card" aria-hidden="true"></i><span>Karten</span></li>
+                        <li class="pay-mark"><i class="ph ph-device-mobile" aria-hidden="true"></i><span>Mobiles Bezahlen</span></li>
+                    </ul>
+                </div>
+            </div>
+
+        </footer>
+
+        <!-- Back to top button -->
+        <button data-back-top aria-label="Nach oben" class="back-to-top fixed bottom-8 right-8 w-11 h-11 rounded-full flex items-center justify-center cursor-pointer border-0 bg-primary shadow-token-lg z-sticky">
+            <i class="ph ph-arrow-up"></i>
+        </button>
+
+        <script defer src="assets/js/vendor.js"></script>
+        <script defer src="assets/js/shop.js"></script>
+        <script defer src="assets/js/main.js"></script>
+        <script defer src="assets/js/demos/demo-metzgerei.js"></script>
+    </body>
+</html>
