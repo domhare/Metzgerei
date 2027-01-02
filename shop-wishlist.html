@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <script async src="assets/js/entrance.js"></script>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Shop Wishlist — Framo</title>
+        <link rel="icon" href="assets/media/logo/favicon.ico" sizes="32x32">
+        <link rel="icon" href="assets/media/logo/framo-mark.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="assets/media/logo/apple-touch-icon.png">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link rel="stylesheet" href="assets/css/icons.css">
+        <link rel="stylesheet" href="assets/css/app.css">
+        <link rel="stylesheet" href="assets/css/vendor.css">
+        <link rel="stylesheet" href="assets/css/shop.css">
+        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" data-theme-fonts>
+        <link rel="stylesheet" href="assets/css/theme.css" data-theme-file>
+        <link rel="stylesheet" href="assets/css/custom.css">
+    </head>
+    <body>
+
+        <header class="site-header header-stacked header-topbar header-shop" data-header>
+
+            <div class="site-topbar">
+
+                <!-- Shop topbar - rendered inside .site-topbar for header-shop: a promo carousel over a utility row -->
+                <div class="shop-announce" x-data="{ on: true }" :hidden="!on" role="region" aria-label="Offers">
+                    <div class="shop-announce-inner">
+                        <button type="button" class="shop-announce-arrow carousel-btn-prev" aria-label="Previous offer"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+                        <div class="swiper shop-announce-swiper" data-effect="fade" data-loop="true" data-speed="600" data-autoplay="4500">
+                            <ul class="swiper-wrapper">
+                                <li class="swiper-slide"><a href="shop-categories.html"><strong>Free shipping</strong> on every order over $400</a></li>
+                                <li class="swiper-slide"><a href="shop-product-wide-grid.html">The Cube Mini Speaker, now in sage — <strong>shop the new colour</strong></a></li>
+                                <li class="swiper-slide"><a href="shop-cart-classic.html"><strong>30-day returns</strong> — change your mind, free</a></li>
+                            </ul>
+                        </div>
+                        <button type="button" class="shop-announce-arrow carousel-btn-next" aria-label="Next offer"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+                    </div>
+                    <button type="button" class="shop-announce-close" @click="on = false" aria-label="Dismiss offers"><i class="ph ph-x" aria-hidden="true"></i></button>
+                </div>
+
+                <div class="site-topbar-inner shop-utility container">
+                    <p class="shop-utility-note"><i class="ph ph-seal-check" aria-hidden="true"></i> Two-year warranty on every accessory</p>
+
+                    <nav class="shop-utility-links" aria-label="Customer links">
+                        <a href="shop-account.html">My account</a>
+                        <a href="shop-track-order.html">Track order</a>
+                        <a href="contact-hub.html">Help</a>
+                        <a href="shop-wishlist.html">Wishlist</a>
+                    </nav>
+
+                    <ul class="shop-utility-social social-list" role="list">
+                        <li><a href="#" aria-label="Instagram" class="social-link"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a></li>
+                        <li><a href="#" aria-label="X / Twitter" class="social-link"><i class="ph ph-x-logo" aria-hidden="true"></i></a></li>
+                        <li><a href="#" aria-label="YouTube" class="social-link"><i class="ph ph-youtube-logo" aria-hidden="true"></i></a></li>
+                    </ul>
+
+                    <div class="shop-region">
+                        <button type="button" class="nav-lang-toggle" data-panel-toggle="lang" aria-expanded="false" aria-controls="header-lang" aria-label="Language and currency">
+                            <i class="ph ph-globe-simple" aria-hidden="true"></i>
+                            <span>EN · USD</span>
+                            <i class="ph ph-caret-down" aria-hidden="true"></i>
+                        </button>
+                        <div id="header-lang" class="nav-lang-menu nav-region-menu" data-panel="lang" role="menu" aria-label="Language and currency">
+                            <span class="nav-region-title">Language</span>
+                            <a href="#" class="nav-lang-item" role="menuitem" aria-current="true" hreflang="en">English <i class="ph ph-check nav-lang-check" aria-hidden="true"></i></a>
+                            <a href="#" class="nav-lang-item" role="menuitem" hreflang="pt">Português <i class="ph ph-check nav-lang-check" aria-hidden="true"></i></a>
+                            <a href="#" class="nav-lang-item" role="menuitem" hreflang="es">Español <i class="ph ph-check nav-lang-check" aria-hidden="true"></i></a>
+                            <span class="nav-region-title">Currency</span>
+                            <a href="#" class="nav-lang-item" role="menuitem" aria-current="true">USD · US dollar <i class="ph ph-check nav-lang-check" aria-hidden="true"></i></a>
+                            <a href="#" class="nav-lang-item" role="menuitem">EUR · Euro <i class="ph ph-check nav-lang-check" aria-hidden="true"></i></a>
+                            <a href="#" class="nav-lang-item" role="menuitem">GBP · Pound <i class="ph ph-check nav-lang-check" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Main navbar -->
+            <nav class="navbar" role="navigation" aria-label="Main navigation">
+                <div class="navbar-inner container">
+
+                    <!-- Brand -->
+                    <a href="index.html" class="brand">
+
+                        <img class="brand-logo" src="assets/media/logo/framo-logo.svg" alt="Framo" width="120" height="32" style="--logo-tint: url(#logo-tint-header)">
+
+                        <svg class="brand-tint" aria-hidden="true" focusable="false">
+                            <filter id="logo-tint-header" color-interpolation-filters="sRGB">
+                                <feFlood flood-color="currentColor" />
+                                <feComposite in2="SourceAlpha" operator="in" />
+                            </filter>
+                        </svg>
+
+                    </a>
+
+                    <!-- Desktop navigation links -->
+                    <ul class="nav-links" role="list">
+                        <li><a href="demos.html" class="nav-link">Demos</a></li>
+
+                        <!-- Elements mega menu -->
+                        <li class="nav-megamenu">
+                            <button class="nav-link">
+                                Elements
+                                <i class="ph ph-caret-down transition-transform duration-200"></i>
+                            </button>
+                            <div class="megamenu-panel" data-lenis-prevent>
+                                <div class="megamenu-inner container">
+                                    <div class="megamenu-col">
+                                        <div class="megamenu-col-title">Elements 1</div>
+                                        <a href="elements-accordions.html" class="megamenu-item">Accordions</a>
+                                        <a href="elements-alerts.html" class="megamenu-item">Alerts</a>
+                                        <a href="elements-badges.html" class="megamenu-item">Badges</a>
+                                        <a href="elements-before-after.html" class="megamenu-item">Before / After</a>
+                                        <a href="elements-buttons.html" class="megamenu-item">Buttons</a>
+                                        <a href="elements-call-to-action.html" class="megamenu-item">Call to Action</a>
+                                        <a href="elements-cards.html" class="megamenu-item">Cards</a>
+                                        <a href="elements-carousels.html" class="megamenu-item">Carousels</a>
+                                    </div>
+                                    <div class="megamenu-col">
+                                        <div class="megamenu-col-title">Elements 2</div>
+                                        <a href="elements-countdowns.html" class="megamenu-item">Countdowns</a>
+                                        <a href="elements-counters.html" class="megamenu-item">Counters</a>
+                                        <a href="elements-dividers.html" class="megamenu-item">Dividers</a>
+                                        <a href="elements-forms.html" class="megamenu-item">Forms</a>
+                                        <a href="elements-icon-boxes.html" class="megamenu-item">Icon Boxes</a>
+                                        <a href="elements-image-frames.html" class="megamenu-item">Image Frames <span class="badge-hot">Hot</span></a>
+                                        <a href="elements-image-gallery.html" class="megamenu-item">Image Gallery</a>
+                                        <a href="elements-lightboxes-modals.html" class="megamenu-item">Lightboxes &amp; Modals</a>
+                                    </div>
+                                    <div class="megamenu-col">
+                                        <div class="megamenu-col-title">Elements 3</div>
+                                        <a href="elements-lists.html" class="megamenu-item">Lists</a>
+                                        <a href="elements-maps.html" class="megamenu-item">Maps</a>
+                                        <a href="elements-marquee.html" class="megamenu-item">Marquee</a>
+                                        <a href="elements-medias.html" class="megamenu-item">Medias</a>
+                                        <a href="elements-parallax.html" class="megamenu-item">Parallax</a>
+                                        <a href="elements-posts.html" class="megamenu-item">Posts &amp; Articles</a>
+                                        <a href="elements-pricing-tables.html" class="megamenu-item">Pricing Tables</a>
+                                        <a href="elements-progress-bars.html" class="megamenu-item">Progress Bars</a>
+                                    </div>
+                                    <div class="megamenu-col">
+                                        <div class="megamenu-col-title">Elements 4</div>
+                                        <a href="elements-reveal.html" class="megamenu-item">Reveal</a>
+                                        <a href="elements-sections.html" class="megamenu-item">Sections</a>
+                                        <a href="elements-sliding-boxes.html" class="megamenu-item">Sliding Boxes</a>
+                                        <a href="elements-social.html" class="megamenu-item">Social</a>
+                                        <a href="elements-tabs.html" class="megamenu-item">Tabs</a>
+                                        <a href="elements-testimonials.html" class="megamenu-item">Testimonials</a>
+                                        <a href="elements-tooltips.html" class="megamenu-item">Tooltips</a>
+                                        <a href="elements-typography.html" class="megamenu-item">Typography</a>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Features cascading dropdown -->
+                        <li class="nav-cascade">
+                            <button class="nav-link">
+                                Features
+                                <i class="ph ph-caret-down transition-transform duration-200"></i>
+                            </button>
+                            <div class="cascade-panel">
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>Headers</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Standard</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-headers-default.html" class="cascade-item">Default</a>
+                                                <a href="features-headers-centered.html" class="cascade-item">Centered Logo</a>
+                                                <a href="features-headers-split.html" class="cascade-item">Split Menu</a>
+                                                <a href="features-headers-utility-bar.html" class="cascade-item">Utility Bar</a>
+                                                <a href="features-headers-stacked.html" class="cascade-item">Stacked</a>
+                                                <a href="features-headers-shop.html" class="cascade-item">Shop</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Floating</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-headers-floating.html" class="cascade-item">Floating</a>
+                                                <a href="features-headers-floating-menu.html" class="cascade-item">Floating Contained</a>
+                                                <a href="features-headers-capsule.html" class="cascade-item">Capsule</a>
+                                                <a href="features-headers-pill-menu.html" class="cascade-item">Pill Menu</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Transparent &amp; Glass</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-headers-transparent.html" class="cascade-item">Transparent</a>
+                                                <a href="features-headers-glass.html" class="cascade-item">Glass &amp; Ticker</a>
+                                                <a href="features-headers-dark-glass.html" class="cascade-item">Dark Glass</a>
+                                                <a href="features-headers-glass-ink.html" class="cascade-item">Ink Glass</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Hidden Menu</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-headers-inline-menu.html" class="cascade-item">Inline Menu</a>
+                                                <a href="features-headers-overlay-menu.html" class="cascade-item">Overlay Menu</a>
+                                                <a href="features-headers-side-drawer.html" class="cascade-item">Side Drawer</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Vertical</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-headers-sidebar.html" class="cascade-item">Sidebar</a>
+                                                <a href="features-headers-rail-menu.html" class="cascade-item">Navigation Rail</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Add-ons</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-headers-contact.html" class="cascade-item">Contact Info</a>
+                                                <a href="features-headers-info-panel.html" class="cascade-item">Info Panel</a>
+                                                <a href="features-headers-reveal.html" class="cascade-item">Reveal on Scroll Up</a>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>Page Headers</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Basic</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-page-header-minimal-centered.html" class="cascade-item">Minimal Centered</a>
+                                                <a href="features-page-header-title-breadcrumb.html" class="cascade-item">Title &amp; Breadcrumb</a>
+                                                <a href="features-page-header-slim.html" class="cascade-item">Slim / App Style</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Color &amp; Pattern</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-page-header-gradient.html" class="cascade-item">Brand Gradient</a>
+                                                <a href="features-page-header-dark-dots.html" class="cascade-item">Dark · Dots</a>
+                                                <a href="features-page-header-animated-gradient.html" class="cascade-item">Animated Gradient</a>
+                                                <a href="features-page-header-animated-waves.html" class="cascade-item">Animated Waves</a>
+                                                <a href="features-page-header-solid.html" class="cascade-item">Solid Color</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Image</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-page-header-image-centered.html" class="cascade-item">Centered</a>
+                                                <a href="features-page-header-image-split.html" class="cascade-item">Title + Copy</a>
+                                                <a href="features-page-header-fullscreen.html" class="cascade-item">Full-Screen</a>
+                                                <a href="features-page-header-parallax.html" class="cascade-item">Parallax</a>
+                                                <a href="features-page-header-image-rounded.html" class="cascade-item">Rounded</a>
+                                                <a href="features-page-header-reel.html" class="cascade-item">Reel Slideshow</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Split</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-page-header-split-brand.html" class="cascade-item">Brand Panel</a>
+                                                <a href="features-page-header-split-reverse.html" class="cascade-item">Reverse</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Special</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-page-header-angled.html" class="cascade-item">Angled Edge</a>
+                                                <a href="features-page-header-wave.html" class="cascade-item">Wave Edge</a>
+                                                <a href="features-page-header-article.html" class="cascade-item">Article / Blog</a>
+                                                <a href="features-page-header-search.html" class="cascade-item">Help Center · Search</a>
+                                                <a href="features-page-header-particles.html" class="cascade-item">Particles</a>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>Footers</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Standard</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-footer-default.html" class="cascade-item">Default</a>
+                                                <a href="features-footer-columns.html" class="cascade-item">Columns</a>
+                                                <a href="features-footer-contact.html" class="cascade-item">Contact</a>
+                                                <a href="features-footer-minimal.html" class="cascade-item">Minimal</a>
+                                                <a href="features-footer-floating.html" class="cascade-item">Floating Bar</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Newsletter</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-footer-newsletter.html" class="cascade-item">Newsletter</a>
+                                                <a href="features-footer-newsletter-split.html" class="cascade-item">Newsletter Split</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Call to Action</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-footer-cta-bar.html" class="cascade-item">CTA Bar</a>
+                                                <a href="features-footer-cta-banner.html" class="cascade-item">CTA Banner</a>
+                                                <a href="features-footer-cta-image.html" class="cascade-item">CTA Image</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Editorial</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-footer-headline.html" class="cascade-item">Big Headline</a>
+                                                <a href="features-footer-marquee.html" class="cascade-item">Marquee</a>
+                                                <a href="features-footer-watermark.html" class="cascade-item">Watermark</a>
+                                                <a href="features-footer-waves.html" class="cascade-item">Waves</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Shop</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-footer-shop-service.html" class="cascade-item">Contact Strip</a>
+                                                <a href="features-footer-shop-stores.html" class="cascade-item">Store Cards</a>
+                                                <a href="features-footer-shop-help.html" class="cascade-item">Dark Newsletter</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="cascade-item cascade-item--sub" tabindex="0">
+                                            <span>Blog</span>
+                                            <i class="ph ph-caret-right"></i>
+                                            <div class="cascade-panel">
+                                                <a href="features-footer-blog.html" class="cascade-item">Magazine</a>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>Animations</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="features-animations-basic.html" class="cascade-item">Basic</a>
+                                        <a href="features-animations-text.html" class="cascade-item">Text</a>
+                                        <a href="features-animations-hover.html" class="cascade-item">Hover</a>
+                                        <a href="features-animations-image.html" class="cascade-item">Image</a>
+                                        <a href="features-preloaders.html" class="cascade-item">Preloaders</a>
+                                    </div>
+                                </div>
+
+                                <a href="features-icons.html" class="cascade-item">Icons</a>
+                                <a href="features-sticky.html" class="cascade-item">Sticky</a>
+                                <a href="features-stack.html" class="cascade-item">Stack</a>
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>Extra</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="features-breadcrumbs.html" class="cascade-item">Breadcrumbs</a>
+                                        <a href="features-horizontal-scroll.html" class="cascade-item">Horizontal Scroll</a>
+                                        <a href="features-scroll-progress.html" class="cascade-item">Scroll Progress</a>
+                                        <a href="features-blur.html" class="cascade-item">Blur</a>
+                                        <a href="features-cursor.html" class="cascade-item">Cursor</a>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </li>
+
+                        <!-- Portfolio mega menu - link columns + a media rail. -->
+                        <li class="nav-megamenu nav-megamenu--media">
+                            <button class="nav-link">
+                                Portfolio
+                                <i class="ph ph-caret-down transition-transform duration-200"></i>
+                            </button>
+                            <div class="megamenu-panel" data-lenis-prevent>
+                                <div class="megamenu-inner megamenu-inner--media container">
+
+                                    <div class="megamenu-col">
+                                        <div class="megamenu-col-title">Portfolio Layouts</div>
+                                        <!-- data-media: previews that slide in the rail on hover -->
+                                        <a href="portfolio-grid.html" class="megamenu-item" data-media="0"><i class="ph ph-grid-four"></i>Portfolio Grid</a>
+                                        <a href="portfolio-masonry.html" class="megamenu-item" data-media="1"><i class="ph ph-squares-four"></i>Portfolio Masonry</a>
+                                        <a href="portfolio-metro.html" class="megamenu-item" data-media="2"><i class="ph ph-grid-nine"></i>Portfolio Metro</a>
+                                        <a href="portfolio-justified.html" class="megamenu-item"><i class="ph ph-rows"></i>Portfolio Justified</a>
+                                        <a href="portfolio-carousel.html" class="megamenu-item"><i class="ph ph-slideshow"></i>Portfolio Carousel</a>
+                                        <a href="portfolio-slideshow.html" class="megamenu-item"><i class="ph ph-film-strip"></i>Portfolio Slideshow</a>
+                                    </div>
+
+                                    <div class="megamenu-col">
+                                        <div class="megamenu-col-title">Portfolio Scroll</div>
+                                        <a href="portfolio-stacked.html" class="megamenu-item"><i class="ph ph-stack-simple"></i>Portfolio Stacked</a>
+                                        <a href="portfolio-sticky-scroll.html" class="megamenu-item"><i class="ph ph-arrows-left-right"></i>Portfolio Sticky Scroll</a>
+                                        <a href="portfolio-alternate.html" class="megamenu-item"><i class="ph ph-rows-plus-bottom"></i>Portfolio Alternate</a>
+                                        <a href="portfolio-color-changer.html" class="megamenu-item"><i class="ph ph-palette"></i>Portfolio Color Changer</a>
+                                        <a href="portfolio-photo-scroll.html" class="megamenu-item"><i class="ph ph-images-square"></i>Photo Gallery Scroll</a>
+                                        <a href="portfolio-parallax.html" class="megamenu-item"><i class="ph ph-mountains"></i>Portfolio Parallax</a>
+                                    </div>
+
+                                    <div class="megamenu-col">
+                                        <div class="megamenu-col-title">Single Project</div>
+                                        <a href="portfolio-single-case-study.html" class="megamenu-item"><i class="ph ph-browser"></i>Project Case Study</a>
+                                        <a href="portfolio-single-editorial.html" class="megamenu-item"><i class="ph ph-article"></i>Project Editorial</a>
+                                        <a href="portfolio-single-video.html" class="megamenu-item"><i class="ph ph-film-slate"></i>Project Video</a>
+                                        <a href="portfolio-single-carousel.html" class="megamenu-item"><i class="ph ph-slideshow"></i>Project Carousel</a>
+                                        <a href="portfolio-single-stacked.html" class="megamenu-item"><i class="ph ph-stack"></i>Project Stacked</a>
+                                        <a href="portfolio-single-gallery.html" class="megamenu-item"><i class="ph ph-images"></i>Project Gallery</a>
+                                        <a href="portfolio-single-sidebar.html" class="megamenu-item"><i class="ph ph-sidebar-simple"></i>Project Sidebar</a>
+                                    </div>
+
+                                    <div class="megamenu-foot">
+                                        <a href="demos.html?category=portfolio" class="menu-promo">
+                                            <span class="menu-promo-icon"><i class="ph ph-browsers" aria-hidden="true"></i></span>
+                                            <span class="menu-promo-title">See Portfolio Demos</span>
+                                            <span class="menu-promo-caption">Studios, designers &amp; photographers</span>
+                                            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+
+                                    <!-- Media rail - not a .megamenu-col, so initMobileSync() leaves it out of the mobile panel -->
+                                    <div class="megamenu-media">
+                                        <div class="swiper megamenu-swiper" data-loop="true" data-effect="fade" data-speed="700" data-autoplay="4500">
+                                            <div class="swiper-wrapper">
+
+                                                <a href="portfolio-carousel.html" class="swiper-slide megamenu-slide megamenu-slide--showcase">
+                                                    <span class="megamenu-slide-body">
+                                                        <span class="megamenu-slide-eyebrow">Portfolio Carousel</span>
+                                                        <span class="megamenu-slide-title">Put the work <em>on show.</em></span>
+                                                    </span>
+                                                    <span class="browser-frame megamenu-slide-shot">
+                                                        <span class="browser-frame-bar"><span class="browser-frame-url">framo.studio/work</span></span>
+                                                        <img src="assets/media/placeholder/720x450.svg" alt="" width="720" height="450" loading="lazy" decoding="async">
+                                                    </span>
+                                                    <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                </a>
+
+                                                <a href="portfolio-single-case-study.html" class="swiper-slide megamenu-slide megamenu-slide--showcase">
+                                                    <span class="megamenu-slide-body">
+                                                        <span class="megamenu-slide-eyebrow">Project Case Study</span>
+                                                        <span class="megamenu-slide-title">Tell the <em>whole story.</em></span>
+                                                    </span>
+                                                    <span class="browser-frame megamenu-slide-shot">
+                                                        <span class="browser-frame-bar"><span class="browser-frame-url">framo.studio/meridian</span></span>
+                                                        <img src="assets/media/placeholder/720x450.svg" alt="" width="720" height="450" loading="lazy" decoding="async">
+                                                    </span>
+                                                    <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                </a>
+
+                                                <a href="portfolio-slideshow.html" class="swiper-slide megamenu-slide megamenu-slide--showcase">
+                                                    <span class="megamenu-slide-body">
+                                                        <span class="megamenu-slide-eyebrow">Portfolio Slideshow</span>
+                                                        <span class="megamenu-slide-title">Full-screen, <em>frame by frame.</em></span>
+                                                    </span>
+                                                    <span class="browser-frame megamenu-slide-shot">
+                                                        <span class="browser-frame-bar"><span class="browser-frame-url">framo.studio/verano</span></span>
+                                                        <img src="assets/media/placeholder/720x450.svg" alt="" width="720" height="450" loading="lazy" decoding="async">
+                                                    </span>
+                                                    <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                </a>
+
+                                            </div>
+                                        </div>
+
+                                        <a href="portfolio-grid.html" class="megamenu-media-link">
+                                            Browse every project
+                                            <i class="ph ph-arrow-right"></i>
+                                        </a>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- header-split centres the brand here, so the bar splits 4 | 4 -->
+
+                        <!-- Blog cascading dropdown - rich first level (icon, title, caption) -->
+                        <li class="nav-cascade">
+                            <button class="nav-link">
+                                Blog
+                                <i class="ph ph-caret-down transition-transform duration-200"></i>
+                            </button>
+                            <div class="cascade-panel cascade-panel--rich">
+
+                                <div class="cascade-item cascade-item--sub cascade-item--rich" tabindex="0">
+                                    <span class="cascade-item-icon"><i class="ph ph-squares-four" aria-hidden="true"></i></span>
+                                    <span class="cascade-item-title">Grids</span>
+                                    <span class="cascade-item-caption">Cards, masonry &amp; mosaic</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="blog-card-grid.html" class="cascade-item">Card Grid</a>
+                                        <a href="blog-masonry.html" class="cascade-item">Masonry Columns</a>
+                                        <a href="blog-image-overlay.html" class="cascade-item">Image Overlay</a>
+                                        <a href="blog-mosaic.html" class="cascade-item">Mosaic Tiles</a>
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub cascade-item--rich" tabindex="0">
+                                    <span class="cascade-item-icon"><i class="ph ph-rows" aria-hidden="true"></i></span>
+                                    <span class="cascade-item-title">Lists</span>
+                                    <span class="cascade-item-caption">One post after another</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="blog-classic-sidebar.html" class="cascade-item">Classic with Sidebar</a>
+                                        <a href="blog-horizontal-cards.html" class="cascade-item">Horizontal Cards</a>
+                                        <a href="blog-text-cards.html" class="cascade-item">Text Cards</a>
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub cascade-item--rich" tabindex="0">
+                                    <span class="cascade-item-icon"><i class="ph ph-newspaper" aria-hidden="true"></i></span>
+                                    <span class="cascade-item-title">Editorial</span>
+                                    <span class="cascade-item-caption">A magazine-style front page</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="blog-editorial.html" class="cascade-item">Editorial Rhythm</a>
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub cascade-item--rich" tabindex="0">
+                                    <span class="cascade-item-icon"><i class="ph ph-film-strip" aria-hidden="true"></i></span>
+                                    <span class="cascade-item-title">Motion</span>
+                                    <span class="cascade-item-caption">Carousels &amp; side-scroll</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="blog-carousel.html" class="cascade-item">Post Carousel</a>
+                                        <a href="blog-horizontal-scroll.html" class="cascade-item">Horizontal Scroll</a>
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub cascade-item--rich" tabindex="0">
+                                    <span class="cascade-item-icon"><i class="ph ph-article" aria-hidden="true"></i></span>
+                                    <span class="cascade-item-title">Single Post</span>
+                                    <span class="cascade-item-caption">Article page layouts</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="blog-post-sidebar.html" class="cascade-item">Post with Sidebar</a>
+                                        <a href="blog-post-cover.html" class="cascade-item">Post Full Cover</a>
+                                        <a href="blog-post-floating-title.html" class="cascade-item">Post Floating Title</a>
+                                        <a href="blog-post-split.html" class="cascade-item">Post Split Header</a>
+                                        <a href="blog-post-typographic.html" class="cascade-item">Post Typographic</a>
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub cascade-item--rich" tabindex="0">
+                                    <span class="cascade-item-icon"><i class="ph ph-shapes" aria-hidden="true"></i></span>
+                                    <span class="cascade-item-title">Post Formats</span>
+                                    <span class="cascade-item-caption">Photo, video, audio &amp; more</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="blog-post-photo-story.html" class="cascade-item">Photo Story</a>
+                                        <a href="blog-post-guide.html" class="cascade-item">Step-by-step Guide</a>
+                                        <a href="blog-post-video.html" class="cascade-item">Video Post</a>
+                                        <a href="blog-post-gallery.html" class="cascade-item">Gallery Post</a>
+                                        <a href="blog-post-podcast.html" class="cascade-item">Podcast Episode</a>
+                                    </div>
+                                </div>
+
+                                <a href="demos.html?category=blog" class="menu-promo">
+                                    <span class="menu-promo-icon"><i class="ph ph-browsers" aria-hidden="true"></i></span>
+                                    <span class="menu-promo-title">See Blog Demos</span>
+                                    <span class="menu-promo-caption">News, magazines &amp; blogs</span>
+                                    <i class="ph ph-arrow-right" aria-hidden="true"></i>
+                                </a>
+
+                            </div>
+                        </li>
+
+                        <!-- Shop mega menu - vertical icon tabs, link columns and a showcase card per tab. -->
+                        <li class="nav-megamenu nav-megamenu--tabs">
+                            <button class="nav-link active">
+                                Shop
+                                <i class="ph ph-caret-down transition-transform duration-200"></i>
+                            </button>
+                            <div class="megamenu-panel" data-lenis-prevent>
+                                <div class="megamenu-inner megamenu-inner--tabs container">
+                                    <!-- hover(): a short dwell before switching, so crossing other tabs on the way to a panel does not flip them -->
+                                    <div class="tabs tabs-vertical tabs-rich megamenu-tabs" x-data="{ tab: 'layouts', t: null, hover(v) { clearTimeout(this.t); this.t = setTimeout(() => this.tab = v, 120) } }">
+
+                                        <div class="tabs-nav" role="tablist" aria-label="Shop pages" aria-orientation="vertical">
+                                            <button type="button" class="tab-btn is-active" role="tab" id="shop-tab-layouts" aria-controls="shop-panel-layouts" :class="{ 'is-active': tab === 'layouts' }" :aria-selected="tab === 'layouts'" @mouseenter="hover('layouts')" @mouseleave="clearTimeout(t)" @focus="tab = 'layouts'" @click="tab = 'layouts'">
+                                                <span class="tab-btn-icon"><i class="ph ph-storefront" aria-hidden="true"></i></span>
+                                                <span class="tab-btn-title">Shop Layouts</span>
+                                                <span class="tab-btn-caption">Category &amp; catalogue pages</span>
+                                            </button>
+                                            <button type="button" class="tab-btn" role="tab" id="shop-tab-cards" aria-controls="shop-panel-cards" :class="{ 'is-active': tab === 'cards' }" :aria-selected="tab === 'cards'" @mouseenter="hover('cards')" @mouseleave="clearTimeout(t)" @focus="tab = 'cards'" @click="tab = 'cards'">
+                                                <span class="tab-btn-icon"><i class="ph ph-cards" aria-hidden="true"></i></span>
+                                                <span class="tab-btn-title">Product Cards</span>
+                                                <span class="tab-btn-caption">How products show in lists</span>
+                                            </button>
+                                            <button type="button" class="tab-btn" role="tab" id="shop-tab-single" aria-controls="shop-panel-single" :class="{ 'is-active': tab === 'single' }" :aria-selected="tab === 'single'" @mouseenter="hover('single')" @mouseleave="clearTimeout(t)" @focus="tab = 'single'" @click="tab = 'single'">
+                                                <span class="tab-btn-icon"><i class="ph ph-package" aria-hidden="true"></i></span>
+                                                <span class="tab-btn-title">Single Product</span>
+                                                <span class="tab-btn-caption">Product detail layouts</span>
+                                            </button>
+                                            <button type="button" class="tab-btn" role="tab" id="shop-tab-pages" aria-controls="shop-panel-pages" :class="{ 'is-active': tab === 'pages' }" :aria-selected="tab === 'pages'" @mouseenter="hover('pages')" @mouseleave="clearTimeout(t)" @focus="tab = 'pages'" @click="tab = 'pages'">
+                                                <span class="tab-btn-icon"><i class="ph ph-shopping-bag-open" aria-hidden="true"></i></span>
+                                                <span class="tab-btn-title">Shop Pages</span>
+                                                <span class="tab-btn-caption">Cart, checkout &amp; account</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="megamenu-foot">
+                                            <a href="demos.html?category=shop" class="menu-promo">
+                                                <span class="menu-promo-icon"><i class="ph ph-browsers" aria-hidden="true"></i></span>
+                                                <span class="menu-promo-title">See Shop Demos</span>
+                                                <span class="menu-promo-caption">Complete online stores</span>
+                                                <i class="ph ph-arrow-right" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+
+                                        <div class="tabs-panels">
+
+                                            <div class="tabs-panel megamenu-tabpanel is-active" role="tabpanel" id="shop-panel-layouts" aria-labelledby="shop-tab-layouts" :class="{ 'is-active': tab === 'layouts' }">
+                                                <div class="megamenu-links">
+                                                    <div class="megamenu-col">
+                                                        <div class="megamenu-col-title">Filter Styles</div>
+                                                        <a href="shop-category-sidebar.html" class="megamenu-item">Left Sidebar</a>
+                                                        <a href="shop-category-sidebar-right.html" class="megamenu-item">Right Sidebar</a>
+                                                        <a href="shop-category-hidden-sidebar.html" class="megamenu-item">Hidden Sidebar</a>
+                                                        <a href="shop-category-filter-panel.html" class="megamenu-item">Filter Panel</a>
+                                                        <a href="shop-category-filter-dropdowns.html" class="megamenu-item">Filter Dropdowns</a>
+                                                    </div>
+                                                    <div class="megamenu-col">
+                                                        <div class="megamenu-col-title">Grid Styles</div>
+                                                        <a href="shop-category-list.html" class="megamenu-item">List View</a>
+                                                        <a href="shop-category-2-columns.html" class="megamenu-item">2 Columns</a>
+                                                        <a href="shop-category-3-columns.html" class="megamenu-item">3 Columns</a>
+                                                        <a href="shop-category-4-columns.html" class="megamenu-item">4 Columns</a>
+                                                        <a href="shop-category-5-columns.html" class="megamenu-item">5 Columns</a>
+                                                        <a href="shop-masonry.html" class="megamenu-item">Masonry</a>
+                                                        <a href="shop-metro.html" class="megamenu-item">Metro</a>
+                                                        <a href="shop-metro-sidebar.html" class="megamenu-item">Metro Sidebar</a>
+                                                        <a href="shop-full-width.html" class="megamenu-item">Full Width</a>
+                                                    </div>
+                                                    <div class="megamenu-col">
+                                                        <div class="megamenu-col-title">Categories</div>
+                                                        <a href="shop-categories.html" class="megamenu-item">All Categories</a>
+                                                        <a href="shop-categories-circles.html" class="megamenu-item">Categories Circles</a>
+                                                    </div>
+                                                    <div class="megamenu-col">
+                                                        <div class="megamenu-col-title">Category Headers</div>
+                                                        <a href="shop-category-banner.html" class="megamenu-item">Image Banner</a>
+                                                        <a href="shop-category-split.html" class="megamenu-item">Split Banner</a>
+                                                        <a href="shop-category-collections.html" class="megamenu-item">Collection Cards</a>
+                                                        <a href="shop-category-panel.html" class="megamenu-item">Photo Panel</a>
+                                                    </div>
+                                                    <div class="megamenu-col megamenu-col--lead">
+                                                        <a href="shop-layouts-overview.html" class="megamenu-item">Overview <span class="badge-hot">Hot</span></a>
+                                                    </div>
+                                                </div>
+                                                <!-- Showcase: three pages crossfade every 3 s while the menu is open (CSS only) -->
+                                                <div class="megamenu-feature megamenu-showcase">
+                                                    <a href="shop-category-sidebar.html" class="megamenu-slide megamenu-slide--showcase" tabindex="-1">
+                                                        <span class="megamenu-slide-body">
+                                                            <span class="megamenu-slide-eyebrow">Category Sidebar</span>
+                                                            <span class="megamenu-slide-title">Filter, sort, <em>find it fast.</em></span>
+                                                        </span>
+                                                        <span class="browser-frame megamenu-slide-shot">
+                                                            <span class="browser-frame-bar"><span class="browser-frame-url">framo.store/all-accessories</span></span>
+                                                            <img src="assets/media/placeholder/720x900.svg" alt="" width="720" height="900" loading="lazy" decoding="async">
+                                                        </span>
+                                                        <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                    </a>
+                                                    <a href="shop-masonry.html" class="megamenu-slide megamenu-slide--showcase" tabindex="-1">
+                                                        <span class="megamenu-slide-body">
+                                                            <span class="megamenu-slide-eyebrow">Masonry</span>
+                                                            <span class="megamenu-slide-title">A grid with <em>a rhythm.</em></span>
+                                                        </span>
+                                                        <span class="browser-frame megamenu-slide-shot">
+                                                            <span class="browser-frame-bar"><span class="browser-frame-url">framo.store/shop</span></span>
+                                                            <img src="assets/media/placeholder/720x900.svg" alt="" width="720" height="900" loading="lazy" decoding="async">
+                                                        </span>
+                                                        <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                    </a>
+                                                    <a href="shop-categories-circles.html" class="megamenu-slide megamenu-slide--showcase" tabindex="-1">
+                                                        <span class="megamenu-slide-body">
+                                                            <span class="megamenu-slide-eyebrow">Categories Circles</span>
+                                                            <span class="megamenu-slide-title">Every aisle, <em>at a glance.</em></span>
+                                                        </span>
+                                                        <span class="browser-frame megamenu-slide-shot">
+                                                            <span class="browser-frame-bar"><span class="browser-frame-url">framo.store/categories</span></span>
+                                                            <img src="assets/media/placeholder/720x900.svg" alt="" width="720" height="900" loading="lazy" decoding="async">
+                                                        </span>
+                                                        <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                            <div class="tabs-panel megamenu-tabpanel" role="tabpanel" id="shop-panel-cards" aria-labelledby="shop-tab-cards" :class="{ 'is-active': tab === 'cards' }">
+                                                <div class="megamenu-links">
+                                                    <div class="megamenu-col">
+                                                        <div class="megamenu-col-title">Card Styles</div>
+                                                        <a href="shop-loop-classic.html" class="megamenu-item">Classic Cards</a>
+                                                        <a href="shop-loop-soft-tiles.html" class="megamenu-item">Soft Tiles</a>
+                                                        <a href="shop-loop-info-overlay.html" class="megamenu-item">Info Overlay</a>
+                                                        <a href="shop-loop-bordered-grid.html" class="megamenu-item">Bordered Grid</a>
+                                                        <a href="shop-loop-quick-add.html" class="megamenu-item">Quick Add</a>
+                                                        <a href="shop-loop-price-swap.html" class="megamenu-item">Price Swap</a>
+                                                        <a href="shop-loop-deal-countdown.html" class="megamenu-item">Deal Countdown</a>
+                                                    </div>
+                                                    <div class="megamenu-col">
+                                                        <div class="megamenu-col-title">Hover Effects</div>
+                                                        <a href="shop-loop-spec-reveal.html" class="megamenu-item">Spec Reveal</a>
+                                                        <a href="shop-loop-dark-overlay.html" class="megamenu-item">Dark Overlay</a>
+                                                        <a href="shop-loop-center-panel.html" class="megamenu-item">Center Panel</a>
+                                                        <a href="shop-loop-center-icons.html" class="megamenu-item">Center Icons</a>
+                                                        <a href="shop-loop-cursor-tag.html" class="megamenu-item">Cursor Tag</a>
+                                                        <a href="shop-loop-image-scrub.html" class="megamenu-item">Image Scrub</a>
+                                                        <a href="shop-loop-variant-thumbs.html" class="megamenu-item">Variant Thumbs</a>
+                                                        <a href="shop-loop-gradient-fade.html" class="megamenu-item">Gradient Fade</a>
+                                                    </div>
+                                                    <div class="megamenu-col megamenu-col--lead">
+                                                        <a href="shop-cards-overview.html" class="megamenu-item">Overview <span class="badge-hot">Hot</span></a>
+                                                    </div>
+                                                </div>
+                                                <!-- Showcase: three pages crossfade every 3 s while the menu is open (CSS only) -->
+                                                <div class="megamenu-feature megamenu-showcase">
+                                                    <a href="shop-loop-soft-tiles.html" class="megamenu-slide megamenu-slide--showcase" tabindex="-1">
+                                                        <span class="megamenu-slide-body">
+                                                            <span class="megamenu-slide-eyebrow">Soft Tiles</span>
+                                                            <span class="megamenu-slide-title">Cards that <em>ask to be tapped.</em></span>
+                                                        </span>
+                                                        <span class="browser-frame megamenu-slide-shot">
+                                                            <span class="browser-frame-bar"><span class="browser-frame-url">framo.store/shop</span></span>
+                                                            <img src="assets/media/placeholder/720x900.svg" alt="" width="720" height="900" loading="lazy" decoding="async">
+                                                        </span>
+                                                        <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                    </a>
+                                                    <a href="shop-loop-deal-countdown.html" class="megamenu-slide megamenu-slide--showcase" tabindex="-1">
+                                                        <span class="megamenu-slide-body">
+                                                            <span class="megamenu-slide-eyebrow">Deal Countdown</span>
+                                                            <span class="megamenu-slide-title">Deals that <em>tick down.</em></span>
+                                                        </span>
+                                                        <span class="browser-frame megamenu-slide-shot">
+                                                            <span class="browser-frame-bar"><span class="browser-frame-url">framo.store/deals</span></span>
+                                                            <img src="assets/media/placeholder/720x900.svg" alt="" width="720" height="900" loading="lazy" decoding="async">
+                                                        </span>
+                                                        <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                    </a>
+                                                    <a href="shop-loop-bordered-grid.html" class="megamenu-slide megamenu-slide--showcase" tabindex="-1">
+                                                        <span class="megamenu-slide-body">
+                                                            <span class="megamenu-slide-eyebrow">Bordered Grid</span>
+                                                            <span class="megamenu-slide-title">Hairlines, <em>no gaps.</em></span>
+                                                        </span>
+                                                        <span class="browser-frame megamenu-slide-shot">
+                                                            <span class="browser-frame-bar"><span class="browser-frame-url">framo.store/shop</span></span>
+                                                            <img src="assets/media/placeholder/720x900.svg" alt="" width="720" height="900" loading="lazy" decoding="async">
+                                                        </span>
+                                                        <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                            <div class="tabs-panel megamenu-tabpanel" role="tabpanel" id="shop-panel-single" aria-labelledby="shop-tab-single" :class="{ 'is-active': tab === 'single' }">
+                                                <div class="megamenu-links">
+                                                    <div class="megamenu-col">
+                                                        <div class="megamenu-col-title">Gallery Layouts</div>
+                                                        <a href="shop-product-classic.html" class="megamenu-item">Classic Gallery</a>
+                                                        <a href="shop-product-wide-gallery.html" class="megamenu-item">Wide Gallery</a>
+                                                        <a href="shop-product-stacked.html" class="megamenu-item">Stacked Gallery</a>
+                                                        <a href="shop-product-mosaic.html" class="megamenu-item">Mosaic Gallery</a>
+                                                        <a href="shop-product-centered.html" class="megamenu-item">Centered Carousel</a>
+                                                        <a href="shop-product-split.html" class="megamenu-item">Split Screen</a>
+                                                        <a href="shop-product-wide-grid.html" class="megamenu-item">Wide Grid</a>
+                                                    </div>
+                                                    <div class="megamenu-col">
+                                                        <div class="megamenu-col-title">Page Layouts</div>
+                                                        <a href="shop-product-accordion.html" class="megamenu-item">Accordion Details</a>
+                                                        <a href="shop-product-sidebar.html" class="megamenu-item">With Sidebar</a>
+                                                        <a href="shop-product-extended.html" class="megamenu-item">Extended Story</a>
+                                                        <a href="shop-product-bundle.html" class="megamenu-item">Product Bundle</a>
+                                                        <a href="shop-product-studio.html" class="megamenu-item">Studio Backdrop</a>
+                                                    </div>
+                                                </div>
+                                                <!-- Showcase: three pages crossfade every 3 s while the menu is open (CSS only) -->
+                                                <div class="megamenu-feature megamenu-showcase">
+                                                    <a href="shop-product-classic.html" class="megamenu-slide megamenu-slide--showcase" tabindex="-1">
+                                                        <span class="megamenu-slide-body">
+                                                            <span class="megamenu-slide-eyebrow">Classic Gallery</span>
+                                                            <span class="megamenu-slide-title">Every angle, <em>one tap away.</em></span>
+                                                        </span>
+                                                        <span class="browser-frame megamenu-slide-shot">
+                                                            <span class="browser-frame-bar"><span class="browser-frame-url">framo.store/sport-smartwatch</span></span>
+                                                            <img src="assets/media/placeholder/720x900.svg" alt="" width="720" height="900" loading="lazy" decoding="async">
+                                                        </span>
+                                                        <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                    </a>
+                                                    <a href="shop-product-mosaic.html" class="megamenu-slide megamenu-slide--showcase" tabindex="-1">
+                                                        <span class="megamenu-slide-body">
+                                                            <span class="megamenu-slide-eyebrow">Mosaic Gallery</span>
+                                                            <span class="megamenu-slide-title">Photos that <em>fill the frame.</em></span>
+                                                        </span>
+                                                        <span class="browser-frame megamenu-slide-shot">
+                                                            <span class="browser-frame-bar"><span class="browser-frame-url">framo.store/wireless-earbuds</span></span>
+                                                            <img src="assets/media/placeholder/720x900.svg" alt="" width="720" height="900" loading="lazy" decoding="async">
+                                                        </span>
+                                                        <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                    </a>
+                                                    <a href="shop-product-split.html" class="megamenu-slide megamenu-slide--showcase" tabindex="-1">
+                                                        <span class="megamenu-slide-body">
+                                                            <span class="megamenu-slide-eyebrow">Split Screen</span>
+                                                            <span class="megamenu-slide-title">Half photo, <em>half pitch.</em></span>
+                                                        </span>
+                                                        <span class="browser-frame megamenu-slide-shot">
+                                                            <span class="browser-frame-bar"><span class="browser-frame-url">framo.store/home-smart-speaker</span></span>
+                                                            <img src="assets/media/placeholder/720x900.svg" alt="" width="720" height="900" loading="lazy" decoding="async">
+                                                        </span>
+                                                        <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                            <div class="tabs-panel megamenu-tabpanel" role="tabpanel" id="shop-panel-pages" aria-labelledby="shop-tab-pages" :class="{ 'is-active': tab === 'pages' }">
+                                                <div class="megamenu-links">
+                                                    <div class="megamenu-col">
+                                                        <div class="megamenu-col-title">Cart &amp; Checkout</div>
+                                                        <a href="shop-cart-classic.html" class="megamenu-item">Classic Cart</a>
+                                                        <a href="shop-cart-empty.html" class="megamenu-item">Empty Cart</a>
+                                                        <a href="shop-checkout.html" class="megamenu-item">Checkout</a>
+                                                        <a href="shop-order-complete.html" class="megamenu-item">Order Complete</a>
+                                                    </div>
+                                                    <div class="megamenu-col">
+                                                        <div class="megamenu-col-title">Customer</div>
+                                                        <a href="shop-account-login.html" class="megamenu-item">Sign In / Register</a>
+                                                        <a href="shop-account.html" class="megamenu-item">My Account</a>
+                                                        <a href="shop-wishlist.html" class="megamenu-item">Wishlist</a>
+                                                        <a href="shop-track-order.html" class="megamenu-item">Track Order</a>
+                                                    </div>
+                                                </div>
+                                                <!-- Showcase: three pages crossfade every 3 s while the menu is open (CSS only) -->
+                                                <div class="megamenu-feature megamenu-showcase">
+                                                    <a href="shop-checkout.html" class="megamenu-slide megamenu-slide--showcase" tabindex="-1">
+                                                        <span class="megamenu-slide-body">
+                                                            <span class="megamenu-slide-eyebrow">Checkout</span>
+                                                            <span class="megamenu-slide-title">Two minutes, <em>then it&rsquo;s theirs.</em></span>
+                                                        </span>
+                                                        <span class="browser-frame megamenu-slide-shot">
+                                                            <span class="browser-frame-bar"><span class="browser-frame-url">framo.store/checkout</span></span>
+                                                            <img src="assets/media/placeholder/720x900.svg" alt="" width="720" height="900" loading="lazy" decoding="async">
+                                                        </span>
+                                                        <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                    </a>
+                                                    <a href="shop-order-complete.html" class="megamenu-slide megamenu-slide--showcase" tabindex="-1">
+                                                        <span class="megamenu-slide-body">
+                                                            <span class="megamenu-slide-eyebrow">Order Complete</span>
+                                                            <span class="megamenu-slide-title">A thank-you <em>worth reading.</em></span>
+                                                        </span>
+                                                        <span class="browser-frame megamenu-slide-shot">
+                                                            <span class="browser-frame-bar"><span class="browser-frame-url">framo.store/order-received</span></span>
+                                                            <img src="assets/media/placeholder/720x900.svg" alt="" width="720" height="900" loading="lazy" decoding="async">
+                                                        </span>
+                                                        <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                    </a>
+                                                    <a href="shop-wishlist.html" class="megamenu-slide megamenu-slide--showcase" tabindex="-1">
+                                                        <span class="megamenu-slide-body">
+                                                            <span class="megamenu-slide-eyebrow">Wishlist</span>
+                                                            <span class="megamenu-slide-title">Saved for later, <em>not forgotten.</em></span>
+                                                        </span>
+                                                        <span class="browser-frame megamenu-slide-shot">
+                                                            <span class="browser-frame-bar"><span class="browser-frame-url">framo.store/wishlist</span></span>
+                                                            <img src="assets/media/placeholder/720x900.svg" alt="" width="720" height="900" loading="lazy" decoding="async">
+                                                        </span>
+                                                        <span class="megamenu-slide-go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Pages cascading dropdown -->
+                        <li class="nav-cascade">
+                            <button class="nav-link">
+                                Pages
+                                <i class="ph ph-caret-down transition-transform duration-200"></i>
+                            </button>
+                            <div class="cascade-panel">
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>About Us</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="about-story.html" class="cascade-item">Story &amp; Milestones</a>
+                                        <a href="about-studio.html" class="cascade-item">Creative Studio</a>
+                                        <a href="about-company.html" class="cascade-item">Company Profile</a>
+                                        <a href="about-people.html" class="cascade-item">People &amp; Culture</a>
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>Our Services</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="services-overview.html" class="cascade-item">Overview Grid</a>
+                                        <a href="services-index.html" class="cascade-item">Capability Index</a>
+                                        <a href="services-editorial.html" class="cascade-item">Editorial Dark</a>
+                                        <a href="services-packages.html" class="cascade-item">Packages &amp; Pricing</a>
+                                        <a href="services-process.html" class="cascade-item">Process &amp; Delivery</a>
+                                        <a href="services-product.html" class="cascade-item">Product Showcase</a>
+                                        <a href="how-we-work.html" class="cascade-item">How We Work</a>
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>Contact Us</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="contact-hub.html" class="cascade-item">Contact Hub</a>
+                                        <a href="contact-brief.html" class="cascade-item">Project Brief</a>
+                                        <a href="contact-locations.html" class="cascade-item">Offices &amp; Map</a>
+                                        <a href="contact-studio.html" class="cascade-item">Dark Studio</a>
+                                        <a href="contact-booking.html" class="cascade-item">Book a Call</a>
+                                        <a href="contact-direct.html" class="cascade-item">Direct &amp; Minimal</a>
+                                        <a href="contact-map.html" class="cascade-item">Map Hero</a>
+                                        <a href="contact-departments.html" class="cascade-item">Departments</a>
+                                        <a href="contact-split.html" class="cascade-item">Split Screen</a>
+                                        <a href="contact-simple.html" class="cascade-item">Simple Form</a>
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>Pricing</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="pricing-plans.html" class="cascade-item">SaaS Plans</a>
+                                        <a href="pricing-engagements.html" class="cascade-item">Retainers &amp; Projects</a>
+                                        <a href="pricing-single.html" class="cascade-item">Single Plan</a>
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>Our Team</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="team-directory.html" class="cascade-item">Team Directory</a>
+                                        <a href="team-portraits.html" class="cascade-item">Studio Portraits</a>
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>Clients &amp; Reviews</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="clients-stories.html" class="cascade-item">Customer Stories</a>
+                                        <a href="clients-reviews.html" class="cascade-item">Reviews Wall</a>
+                                        <a href="clients-partners.html" class="cascade-item">Clients &amp; Partners</a>
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>Utility Pages</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="404.html" class="cascade-item">404 Error</a>
+                                        <a href="coming-soon.html" class="cascade-item">Coming Soon</a>
+                                        <a href="maintenance.html" class="cascade-item">Maintenance</a>
+                                        <a href="faq.html" class="cascade-item">FAQ</a>
+                                        <a href="glossary.html" class="cascade-item">Glossary</a>
+                                    </div>
+                                </div>
+
+                                <div class="cascade-item cascade-item--sub" tabindex="0">
+                                    <span>Sign In / Register</span>
+                                    <i class="ph ph-caret-right"></i>
+                                    <div class="cascade-panel">
+                                        <a href="account-minimal.html" class="cascade-item">Minimal</a>
+                                        <a href="account.html" class="cascade-item">Split Panel</a>
+                                    </div>
+                                </div>
+
+                                <a href="demos.html" class="menu-promo menu-promo--compact">
+                                    <span class="menu-promo-icon"><i class="ph ph-browsers" aria-hidden="true"></i></span>
+                                    <span class="menu-promo-title">See More in the Demos</span>
+                                    <i class="ph ph-arrow-right" aria-hidden="true"></i>
+                                </a>
+
+                            </div>
+                        </li>
+
+                        <!-- Resources: docs, changelog and help, in two titled groups of rich rows -->
+                        <li class="nav-cascade">
+                            <button class="nav-link">
+                                Resources
+                                <i class="ph ph-caret-down transition-transform duration-200"></i>
+                            </button>
+                            <div class="cascade-panel cascade-panel--rich cascade-panel--groups">
+                                <div class="cascade-group">
+                                    <p class="cascade-group-title">Guides &amp; Updates</p>
+                                    <a href="https://www.okler.net/previews/framo/docs/html/index.html" class="cascade-item cascade-item--rich" target="_blank" rel="noopener">
+                                        <span class="cascade-item-icon"><i class="ph ph-book-open-text" aria-hidden="true"></i></span>
+                                        <span class="cascade-item-title">Documentation</span>
+                                        <span class="cascade-item-caption">Guides for every page and element</span>
+                                        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                                    </a>
+                                    <a href="build-with-ai.html" class="cascade-item cascade-item--rich">
+                                        <span class="cascade-item-icon"><i class="ph ph-sparkle" aria-hidden="true"></i></span>
+                                        <span class="cascade-item-title">Build with AI</span>
+                                        <span class="cascade-item-caption">Claude builds your site with Framo</span>
+                                    </a>
+                                    <a href="https://www.okler.net/previews/framo/docs/html/reference/changelog.html" class="cascade-item cascade-item--rich" target="_blank" rel="noopener">
+                                        <span class="cascade-item-icon"><i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i></span>
+                                        <span class="cascade-item-title">Changelog</span>
+                                        <span class="cascade-item-caption">What changed in each version</span>
+                                        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                                <div class="cascade-group">
+                                    <p class="cascade-group-title">Help &amp; Contact</p>
+                                    <a href="https://www.okler.net/support-center/" class="cascade-item cascade-item--rich" target="_blank" rel="noopener">
+                                        <span class="cascade-item-icon"><i class="ph ph-lifebuoy" aria-hidden="true"></i></span>
+                                        <span class="cascade-item-title">Support Center</span>
+                                        <span class="cascade-item-caption">Help from the Okler team</span>
+                                        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                                    </a>
+                                    <a href="https://www.okler.net/contact-us/" class="cascade-item cascade-item--rich" target="_blank" rel="noopener">
+                                        <span class="cascade-item-icon"><i class="ph ph-envelope-simple" aria-hidden="true"></i></span>
+                                        <span class="cascade-item-title">Contact</span>
+                                        <span class="cascade-item-caption">Pre-sale questions and licenses</span>
+                                        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <!-- Right-side actions -->
+                    <div class="nav-actions">
+
+                        <!-- Meta group - display:contents by default; header-stacked turns it into its own row. -->
+                        <div class="nav-meta">
+
+                            <!-- Shop search - product search with a category filter; WooCommerce's own fields (s, post_type=product, product_cat) -->
+                            <form class="shop-search" role="search" method="get" action="shop-category-sidebar.html">
+                                <label class="sr-only" for="shop-search-q">Search products</label>
+                                <input id="shop-search-q" type="search" name="s" placeholder="Search cases, chargers, cables…" autocomplete="off">
+                                <input type="hidden" name="post_type" value="product">
+                                <select name="product_cat" aria-label="Category">
+                                    <option value="">All categories</option>
+                                    <option value="cases">Cases</option>
+                                    <option value="protectors">Protectors</option>
+                                    <option value="chargers">Chargers</option>
+                                    <option value="magsafe">MagSafe</option>
+                                    <option value="cables">Cables</option>
+                                    <option value="adapters">Adapters</option>
+                                    <option value="power-banks">Power Banks</option>
+                                    <option value="headphones">Headphones</option>
+                                    <option value="speakers">Speakers</option>
+                                    <option value="smartwatches">Smartwatches</option>
+                                    <option value="tablet-accessories">Tablet Accessories</option>
+                                </select>
+                                <button type="submit" class="shop-search-submit" aria-label="Search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button>
+                            </form>
+
+                            <a href="tel:+15550142200" class="nav-contact">
+                                <span class="btn btn-soft btn-circle" aria-hidden="true">
+                                    <i class="ph ph-phone-call"></i>
+                                </span>
+                                <span class="nav-contact-text">
+                                    <span class="nav-contact-label">Customer care</span>
+                                    <span class="nav-contact-value">+1 (555) 014-2200</span>
+                                </span>
+                            </a>
+
+                            <button class="nav-search-toggle" data-panel-toggle="search" aria-expanded="false" aria-controls="header-search" aria-label="Open search">
+                                <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+
+                                <span class="nav-search-label">Search</span>
+
+                            </button>
+
+                        </div><!-- /.nav-meta -->
+
+                        <!-- Shop actions - account, wishlist and cart on the menu row (header-shop); the cart opens the mini cart. The count comes from Alpine.store('cart') -->
+                        <div class="shop-actions" x-data>
+                            <a href="shop-account.html" class="shop-action shop-action--account" aria-label="My account"><i class="ph ph-user" aria-hidden="true"></i></a>
+                            <a href="shop-wishlist.html" class="shop-action shop-action--wishlist" aria-label="Wishlist, 2 items"><i class="ph ph-heart" aria-hidden="true"></i><span class="shop-action-count">2</span></a>
+                            <button type="button" class="shop-action shop-action--cart" data-panel-toggle="cart" aria-expanded="false" aria-controls="mini-cart" :aria-label="'Open cart, ' + $store.cart.count + ' items'" aria-label="Open cart, 4 items">
+                                <i class="ph ph-handbag" aria-hidden="true"></i>
+                                <span class="shop-action-count" x-text="$store.cart.count" x-show="$store.cart.count">4</span>
+                            </button>
+                        </div>
+
+                        <!-- Menu toggle - mobile hamburger below 1024px; also the close button on header-overlay-menu / header-side-drawer -->
+                        <button class="hamburger" data-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+                            <i class="ph ph-list text-xl nav-toggle-open" aria-hidden="true"></i>
+                            <i class="ph ph-x text-xl nav-toggle-close" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Navigation panel - links are auto-generated by initMobileSync() in main.js -->
+                <!-- data-lenis-prevent: opts this scroll container out of Lenis smooth scrolling -->
+                <div id="mobile-nav" class="mobile-nav" data-mobile-nav data-lenis-prevent role="dialog" aria-modal="true" aria-label="Site navigation">
+
+                    <!-- Menu column - the scroll container -->
+                    <div class="nav-panel-menu">
+
+                        <!-- JS target: desktop nav items are injected here -->
+                        <div data-mobile-links></div>
+
+                        <!-- Mobile-only items: add or remove <a> elements here freely -->
+                        <!-- <a href="#" class="mobile-link" data-mobile-only>Exclusive Item</a> -->
+
+                    </div>
+
+                    <div class="nav-panel-foot">
+                        <div class="nav-panel-foot-col">
+                            <span class="nav-panel-foot-title">Talk to us</span>
+                            <a href="mailto:hello@framo.dev" class="nav-panel-foot-link">hello@framo.dev</a>
+                            <a href="tel:+15550142200" class="nav-panel-foot-link">+1 (555) 014-2200</a>
+                        </div>
+                        <div class="nav-panel-foot-col">
+                            <span class="nav-panel-foot-title">Follow</span>
+                            <ul class="social-list" role="list">
+                                <li>
+                                    <a href="#" aria-label="Instagram" data-social="instagram" class="social-link social-link--sm social-link--brand">
+                                        <i class="ph ph-instagram-logo"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" aria-label="X / Twitter" data-social="x" class="social-link social-link--sm social-link--brand">
+                                        <i class="ph ph-x-logo"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" aria-label="Dribbble" data-social="dribbble" class="social-link social-link--sm social-link--brand">
+                                        <i class="ph ph-dribbble-logo"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+            </nav>
+
+            <div id="header-search" class="site-search" data-panel="search" role="dialog" aria-modal="false" aria-label="Search">
+                <div class="site-search-inner" data-lenis-prevent>
+                    <div class="site-search-body container">
+
+                        <button class="site-panel-close" data-panel-close aria-label="Close search">
+                            <i class="ph ph-x" aria-hidden="true"></i>
+                        </button>
+
+                        <h2 class="site-search-title">Search the store</h2>
+
+                        <form class="site-search-form" role="search" method="get" action="shop-category-sidebar.html">
+                            <input type="hidden" name="post_type" value="product">
+
+                            <label class="sr-only" for="site-search-input">Search products</label>
+                            <input id="site-search-input" type="search" name="s" class="form-input form-input-underline site-search-input" placeholder="Search cases, chargers, cables…" autocomplete="off" />
+                            <button type="submit" class="site-search-submit" aria-label="Search">
+                                <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                            </button>
+                        </form>
+
+                        <div class="site-search-suggest">
+                            <span class="site-search-suggest-label">Popular</span>
+                            <a href="shop-category-sidebar.html?product_cat=cases" class="site-search-tag">Cases</a>
+                            <a href="shop-category-sidebar.html?product_cat=magsafe" class="site-search-tag">MagSafe</a>
+                            <a href="shop-category-sidebar.html?product_cat=power-banks" class="site-search-tag">Power Banks</a>
+                            <a href="shop-category-sidebar.html?product_cat=smartwatches" class="site-search-tag">Smartwatches</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lines, totals and the shipping meter run on cartPage() in main.js; it reports the item count to Alpine.store('cart'), and a line keyed like one on the cart page is the same line (quantities and removals follow both ways). "miniCartEmpty": "yes" on the header include drops the lines (the Empty Cart page) -->
+            <div id="mini-cart" class="mini-cart" data-panel="cart" data-panel-modal role="dialog" aria-modal="true" aria-labelledby="mini-cart-title">
+                <div class="mini-cart-panel" x-data="cartPage({ threshold: 400 })" x-effect="$store.cart.count = itemCount" @change="sync($event)" data-lenis-prevent>
+
+                    <div class="mini-cart-head">
+                        <h2 id="mini-cart-title" class="mini-cart-title">Your cart <span class="mini-cart-count" x-text="itemCount + (itemCount === 1 ? ' item' : ' items')">4 items</span></h2>
+                        <button type="button" class="modal-close" data-panel-close aria-label="Close cart"><i class="ph ph-x" aria-hidden="true"></i></button>
+                    </div>
+
+                    <div class="mini-cart-body" x-show="!empty">
+                        <div class="shipping-meter" :class="{ 'is-complete': freeShipping }" :style="'--p:' + progress + '%'" style="--p: 61%">
+                            <p class="flex items-center gap-3">
+                                <i class="ph text-xl" :class="freeShipping ? 'ph-seal-check text-[var(--color-success)]' : 'ph-truck color-primary'" aria-hidden="true"></i>
+                                <span x-show="!freeShipping">Add <strong x-text="money(remaining)">$158.00</strong> more for <strong>free shipping</strong></span>
+                                <span x-show="freeShipping" x-cloak><strong>Free shipping</strong> is on us</span>
+                            </p>
+                            <div class="shipping-meter-track">
+                                <div class="shipping-meter-fill"></div>
+                            </div>
+                        </div>
+
+                        <ul class="mini-cart-list">
+
+                            <li class="mini-cart-item" data-cart-line="m1" data-price="79" data-name="2-in-1 Magnetic Charging Stand" x-show="!line('m1').removed" x-transition.opacity.duration.300ms>
+                                <a href="shop-product-classic.html" class="mini-cart-thumb"><img src="assets/media/placeholder/800x800.svg" alt="Black 2-in-1 magnetic charging stand" width="800" height="800" loading="lazy"></a>
+                                <div class="mini-cart-info">
+                                    <a href="shop-product-classic.html" class="mini-cart-name">2-in-1 Magnetic Charging Stand</a>
+                                    <p class="mini-cart-meta">Black</p>
+                                    <div class="qty qty--sm">
+                                        <button type="button" class="qty-btn" data-step="-1" aria-label="Decrease quantity of 2-in-1 Magnetic Charging Stand"><i class="ph ph-minus" aria-hidden="true"></i></button>
+                                        <input type="number" class="qty-input" name="cart[m1][qty]" value="1" min="0" max="10" aria-label="Quantity of 2-in-1 Magnetic Charging Stand">
+                                        <button type="button" class="qty-btn" data-step="1" aria-label="Increase quantity of 2-in-1 Magnetic Charging Stand"><i class="ph ph-plus" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                                <div class="mini-cart-end">
+                                    <button type="button" class="cart-remove" @click="remove('m1')" aria-label="Remove 2-in-1 Magnetic Charging Stand"><i class="ph ph-x" aria-hidden="true"></i></button>
+                                    <span class="mini-cart-price" x-text="money(line('m1').price * line('m1').qty)">$79.00</span>
+                                </div>
+                            </li>
+                            <li class="mini-cart-item" data-cart-line="m2" data-price="129" data-name="Wireless Earbuds with Charging Case" x-show="!line('m2').removed" x-transition.opacity.duration.300ms>
+                                <a href="shop-product-mosaic.html" class="mini-cart-thumb"><img src="assets/media/placeholder/800x800.svg" alt="White wireless earbuds in their open charging case" width="800" height="800" loading="lazy"></a>
+                                <div class="mini-cart-info">
+                                    <a href="shop-product-mosaic.html" class="mini-cart-name">Wireless Earbuds with Charging Case</a>
+                                    <p class="mini-cart-meta">White</p>
+                                    <div class="qty qty--sm">
+                                        <button type="button" class="qty-btn" data-step="-1" aria-label="Decrease quantity of Wireless Earbuds with Charging Case"><i class="ph ph-minus" aria-hidden="true"></i></button>
+                                        <input type="number" class="qty-input" name="cart[m2][qty]" value="1" min="0" max="10" aria-label="Quantity of Wireless Earbuds with Charging Case">
+                                        <button type="button" class="qty-btn" data-step="1" aria-label="Increase quantity of Wireless Earbuds with Charging Case"><i class="ph ph-plus" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                                <div class="mini-cart-end">
+                                    <button type="button" class="cart-remove" @click="remove('m2')" aria-label="Remove Wireless Earbuds with Charging Case"><i class="ph ph-x" aria-hidden="true"></i></button>
+                                    <span class="mini-cart-price" x-text="money(line('m2').price * line('m2').qty)">$129.00</span>
+                                </div>
+                            </li>
+                            <li class="mini-cart-item" data-cart-line="m3" data-price="17" data-name="Braided USB-C Cable 1.8m" x-show="!line('m3').removed" x-transition.opacity.duration.300ms>
+                                <a href="shop-product-classic.html" class="mini-cart-thumb"><img src="assets/media/placeholder/800x800.svg" alt="Coiled black braided USB-C cable" width="800" height="800" loading="lazy"></a>
+                                <div class="mini-cart-info">
+                                    <a href="shop-product-classic.html" class="mini-cart-name">Braided USB-C Cable 1.8m</a>
+                                    <p class="mini-cart-meta">Black · 1.8 m</p>
+                                    <div class="qty qty--sm">
+                                        <button type="button" class="qty-btn" data-step="-1" aria-label="Decrease quantity of Braided USB-C Cable 1.8m"><i class="ph ph-minus" aria-hidden="true"></i></button>
+                                        <input type="number" class="qty-input" name="cart[m3][qty]" value="2" min="0" max="10" aria-label="Quantity of Braided USB-C Cable 1.8m">
+                                        <button type="button" class="qty-btn" data-step="1" aria-label="Increase quantity of Braided USB-C Cable 1.8m"><i class="ph ph-plus" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                                <div class="mini-cart-end">
+                                    <button type="button" class="cart-remove" @click="remove('m3')" aria-label="Remove Braided USB-C Cable 1.8m"><i class="ph ph-x" aria-hidden="true"></i></button>
+                                    <span class="mini-cart-price" x-text="money(line('m3').price * line('m3').qty)">$34.00</span>
+                                </div>
+                            </li>
+
+                        </ul>
+
+                        <!-- Undo the last removal -->
+                        <p class="mini-cart-undo" x-show="undoLine" x-cloak><span x-text="(undoLine?.name ?? '') + ' removed.'"></span> <button type="button" @click="undo()">Undo</button></p>
+                    </div>
+
+                    <!-- Empty -->
+                    <div class="mini-cart-empty" x-show="empty" x-cloak>
+                        <span class="mx-auto grid size-16 place-items-center rounded-full bg-soft text-3xl"><i class="ph ph-handbag" aria-hidden="true"></i></span>
+                        <p class="mt-5 text-lg font-semibold">Your cart is empty</p>
+                        <p class="mt-1 text-soft">Nothing in the bag yet — the good stuff is one click away.</p>
+                        <a href="shop-categories.html" class="btn btn-dark btn-pill mt-6">Start shopping</a>
+                    </div>
+
+                    <div class="mini-cart-foot" x-show="!empty">
+                        <p class="mini-cart-subtotal"><span>Subtotal</span> <strong class="tabular-nums" x-text="money(subtotal)">$242.00</strong></p>
+                        <p class="mini-cart-note"><i class="ph ph-lock-simple" aria-hidden="true"></i> Taxes and shipping calculated at checkout</p>
+                        <div class="mini-cart-buttons">
+                            <a href="shop-cart-classic.html" class="btn btn-outline-dark btn-pill">View cart</a>
+                            <a href="shop-checkout.html" class="btn btn-dark btn-pill">Checkout <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="shop-page-head relative isolate overflow-x-clip text-center">
+
+            <div class="glow-field" aria-hidden="true">
+                <div class="glow glow-soft -top-24 -left-56" style="--glow-size: 32rem; --glow-opacity: .3"></div>
+            </div>
+
+            <div class="container">
+                <h1 class="shop-title" data-anim="rise-mask" data-anim-delay="60">Wishlist</h1>
+                <p class="shop-page-intro" data-anim="fade-up" data-anim-delay="160">Everything you’ve saved, in one place. We’ll e-mail you when a price drops or a piece comes back.</p>
+            </div>
+        </section>
+
+        <!-- WISHLIST -->
+        <section class="pb-20 md:pb-28">
+            <form class="container" method="post" action="#" x-data="wishlist" @submit.prevent>
+
+                <!-- Toolbar -->
+                <div class="shop-panel flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-3.5" x-show="count" data-anim="fade-up">
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+                        <label class="form-check">
+                            <input type="checkbox" class="form-check-input" :checked="allOn" @change="toggleAll()">
+                            <span class="form-check-label">Select all <span class="text-muted" x-text="'(' + count + ')'">(8)</span></span>
+                        </label>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-dark btn-pill btn-sm" :disabled="!sel.length" disabled @click="addSelected()">
+                                <i class="ph ph-handbag" aria-hidden="true"></i><span x-text="sel.length ? 'Add ' + sel.length + ' to cart' : 'Add to cart'">Add to cart</span>
+                            </button>
+                            <button type="button" class="btn btn-outline btn-pill btn-sm" :disabled="!sel.length" disabled @click="removeSelected()">
+                                <i class="ph ph-trash" aria-hidden="true"></i>Remove
+                            </button>
+                        </div>
+                    </div>
+                    <div class="social-share" x-data="{ copied: false }">
+                        <span class="social-share-label">Share list</span>
+                        <ul class="social-list" role="list">
+                            <li>
+                                <button type="button" class="social-link social-link--sm social-link--circle social-link--soft" :aria-label="copied ? 'Link copied' : 'Copy link'" aria-label="Copy link" @click="navigator.clipboard?.writeText(location.href); copied = true; setTimeout(() => copied = false, 1800)">
+                                    <i class="ph ph-link" x-show="!copied" aria-hidden="true"></i>
+                                    <i class="ph ph-check" x-show="copied" x-cloak aria-hidden="true"></i>
+                                </button>
+                            </li>
+                            <li><a href="#" class="social-link social-link--sm social-link--circle social-link--soft social-link--brand" data-social="x" aria-label="Share on X"><i class="ph ph-x-logo" aria-hidden="true"></i></a></li>
+                            <li><a href="#" class="social-link social-link--sm social-link--circle social-link--soft social-link--brand" data-social="linkedin" aria-label="Share on LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a></li>
+                            <li><a href="#" class="social-link social-link--sm social-link--circle social-link--soft social-link--brand" data-social="facebook" aria-label="Share on Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a></li>
+                            <li><a href="#" class="social-link social-link--sm social-link--circle social-link--soft" aria-label="Share by email"><i class="ph ph-envelope-simple" aria-hidden="true"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div class="mt-4 flex items-center justify-between gap-4 rounded-2xl bg-[var(--color-success-bg)] px-5 py-3.5 text-[var(--color-success)]" x-show="added" x-transition.opacity x-cloak role="status">
+                    <span class="flex items-center gap-2"><i class="ph ph-check-circle text-xl" aria-hidden="true"></i>Added to your cart.</span>
+                    <a href="shop-cart-classic.html" class="font-semibold underline underline-offset-4">View cart</a>
+                </div>
+                <div class="mt-4 flex items-center justify-between gap-4 rounded-2xl bg-soft px-5 py-3.5" x-show="undoKeys.length && !added" x-transition.opacity x-cloak role="status">
+                    <span x-text="undoKeys.length === 1 ? 'Removed from your wishlist.' : undoKeys.length + ' pieces removed from your wishlist.'"></span>
+                    <button type="button" class="inline-flex items-center gap-1.5 font-semibold color-primary" @click="undo()"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>Undo</button>
+                </div>
+
+                <ul class="products mt-8" style="--cols: 4" x-show="count">
+                    <li class="product-card wishlist-card" data-wish="w1" x-show="!gone('w1')" x-transition.opacity.duration.300ms data-anim="fade-up" data-anim-delay="0">
+                        <div class="product-card-media">
+                            <a href="shop-product-classic.html" class="product-card-link" tabindex="-1" aria-hidden="true">
+                                <img class="product-card-img" src="assets/media/placeholder/800x800.svg" alt="Graphite sport smartwatch with a soft silicone band" width="600" height="600" loading="lazy" decoding="async">
+                            </a>
+                            <label class="wishlist-select">
+                                <input type="checkbox" class="form-check-input" name="wishlist_items[]" value="w1" x-model="sel">
+                                <span class="sr-only">Select Sport Smartwatch</span>
+                            </label>
+                            <button type="button" class="wishlist-remove" @click="remove('w1')" aria-label="Remove Sport Smartwatch from wishlist"><i class="ph ph-x" aria-hidden="true"></i></button>
+
+                            <div class="product-card-badges"><span class="product-badge product-badge--sale"><i class="ph-bold ph-trend-down" aria-hidden="true"></i>Price dropped</span></div>
+
+                        </div>
+                        <div class="product-card-body">
+                            <div class="product-card-meta">
+                                <span class="product-card-cat">Smartwatches</span>
+                                <span class="shop-meta mt-0">Added Sep 28</span>
+                            </div>
+                            <h3 class="product-card-title"><a href="shop-product-classic.html">Sport Smartwatch</a></h3>
+                            <p class="product-price">
+
+                                <del><span class="sr-only">Was:</span> $229.00</del>
+                                <ins><span class="sr-only">Now:</span> $199.00</ins>
+
+                            </p>
+
+                            <p class="wishlist-stock text-[var(--color-success)]">In stock</p>
+
+                            <div class="product-card-buy">
+
+                                <button type="button" name="add-to-cart" value="w1" class="btn btn-outline btn-pill btn-sm btn-atc product-card-buy-full" x-data="addToCart" @click="add()" :data-state="state">
+                                    <span class="btn-atc-idle"><i class="ph ph-handbag" aria-hidden="true"></i>Add to cart</span>
+                                    <span class="btn-atc-busy" aria-hidden="true"><i class="ph ph-circle-notch"></i></span>
+                                    <span class="btn-atc-done" aria-hidden="true"><i class="ph ph-check"></i>Added</span>
+                                </button>
+
+                            </div>
+                        </div>
+                    </li>
+                    <li class="product-card wishlist-card" data-wish="w2" x-show="!gone('w2')" x-transition.opacity.duration.300ms data-anim="fade-up" data-anim-delay="80">
+                        <div class="product-card-media">
+                            <a href="shop-product-classic.html" class="product-card-link" tabindex="-1" aria-hidden="true">
+                                <img class="product-card-img" src="assets/media/placeholder/800x800.svg" alt="Sand fabric home smart speaker" width="600" height="600" loading="lazy" decoding="async">
+                            </a>
+                            <label class="wishlist-select">
+                                <input type="checkbox" class="form-check-input" name="wishlist_items[]" value="w2" x-model="sel">
+                                <span class="sr-only">Select Home Smart Speaker</span>
+                            </label>
+                            <button type="button" class="wishlist-remove" @click="remove('w2')" aria-label="Remove Home Smart Speaker from wishlist"><i class="ph ph-x" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="product-card-body">
+                            <div class="product-card-meta">
+                                <span class="product-card-cat">Speakers</span>
+                                <span class="shop-meta mt-0">Added Sep 24</span>
+                            </div>
+                            <h3 class="product-card-title"><a href="shop-product-classic.html">Home Smart Speaker</a></h3>
+                            <p class="product-price">
+
+                                <span>$159.00</span>
+
+                            </p>
+
+                            <p class="wishlist-stock text-[var(--color-success)]">In stock</p>
+
+                            <div class="product-card-buy">
+
+                                <button type="button" name="add-to-cart" value="w2" class="btn btn-outline btn-pill btn-sm btn-atc product-card-buy-full" x-data="addToCart" @click="add()" :data-state="state">
+                                    <span class="btn-atc-idle"><i class="ph ph-handbag" aria-hidden="true"></i>Add to cart</span>
+                                    <span class="btn-atc-busy" aria-hidden="true"><i class="ph ph-circle-notch"></i></span>
+                                    <span class="btn-atc-done" aria-hidden="true"><i class="ph ph-check"></i>Added</span>
+                                </button>
+
+                            </div>
+                        </div>
+                    </li>
+                    <li class="product-card wishlist-card" data-wish="w3" x-show="!gone('w3')" x-transition.opacity.duration.300ms data-anim="fade-up" data-anim-delay="160">
+                        <div class="product-card-media">
+                            <a href="shop-product-classic.html" class="product-card-link" tabindex="-1" aria-hidden="true">
+                                <img class="product-card-img" src="assets/media/placeholder/800x800.svg" alt="White floating keyboard case holding a tablet at a tilt" width="600" height="600" loading="lazy" decoding="async">
+                            </a>
+                            <label class="wishlist-select">
+                                <input type="checkbox" class="form-check-input" name="wishlist_items[]" value="w3" x-model="sel">
+                                <span class="sr-only">Select Floating Keyboard Case 12.9&quot;</span>
+                            </label>
+                            <button type="button" class="wishlist-remove" @click="remove('w3')" aria-label="Remove Floating Keyboard Case 12.9&quot; from wishlist"><i class="ph ph-x" aria-hidden="true"></i></button>
+
+                            <div class="product-card-badges"><span class="product-badge product-badge--sale"><i class="ph-bold ph-trend-down" aria-hidden="true"></i>Price dropped</span></div>
+
+                        </div>
+                        <div class="product-card-body">
+                            <div class="product-card-meta">
+                                <span class="product-card-cat">Tablet Accessories</span>
+                                <span class="shop-meta mt-0">Added Sep 21</span>
+                            </div>
+                            <h3 class="product-card-title"><a href="shop-product-classic.html">Floating Keyboard Case 12.9&quot;</a></h3>
+                            <p class="product-price">
+
+                                <del><span class="sr-only">Was:</span> $299.00</del>
+                                <ins><span class="sr-only">Now:</span> $249.00</ins>
+
+                            </p>
+
+                            <p class="wishlist-stock text-[var(--color-warning)]">Only 2 left</p>
+
+                            <div class="product-card-buy">
+
+                                <button type="button" name="add-to-cart" value="w3" class="btn btn-outline btn-pill btn-sm btn-atc product-card-buy-full" x-data="addToCart" @click="add()" :data-state="state">
+                                    <span class="btn-atc-idle"><i class="ph ph-handbag" aria-hidden="true"></i>Add to cart</span>
+                                    <span class="btn-atc-busy" aria-hidden="true"><i class="ph ph-circle-notch"></i></span>
+                                    <span class="btn-atc-done" aria-hidden="true"><i class="ph ph-check"></i>Added</span>
+                                </button>
+
+                            </div>
+                        </div>
+                    </li>
+                    <li class="product-card wishlist-card" data-wish="w4" x-show="!gone('w4')" x-transition.opacity.duration.300ms data-anim="fade-up" data-anim-delay="240">
+                        <div class="product-card-media">
+                            <a href="shop-product-classic.html" class="product-card-link" tabindex="-1" aria-hidden="true">
+                                <img class="product-card-img" src="assets/media/placeholder/800x800.svg" alt="Graphite noise-cancelling earbuds in their open case" width="600" height="600" loading="lazy" decoding="async">
+                            </a>
+                            <label class="wishlist-select">
+                                <input type="checkbox" class="form-check-input" name="wishlist_items[]" value="w4" x-model="sel">
+                                <span class="sr-only">Select Pro ANC Earbuds</span>
+                            </label>
+                            <button type="button" class="wishlist-remove" @click="remove('w4')" aria-label="Remove Pro ANC Earbuds from wishlist"><i class="ph ph-x" aria-hidden="true"></i></button>
+
+                            <div class="product-card-badges"><span class="product-badge product-badge--sale"><i class="ph-bold ph-trend-down" aria-hidden="true"></i>Price dropped</span></div>
+
+                        </div>
+                        <div class="product-card-body">
+                            <div class="product-card-meta">
+                                <span class="product-card-cat">Headphones</span>
+                                <span class="shop-meta mt-0">Added Sep 19</span>
+                            </div>
+                            <h3 class="product-card-title"><a href="shop-product-classic.html">Pro ANC Earbuds</a></h3>
+                            <p class="product-price">
+
+                                <del><span class="sr-only">Was:</span> $179.00</del>
+                                <ins><span class="sr-only">Now:</span> $149.00</ins>
+
+                            </p>
+
+                            <p class="wishlist-stock text-[var(--color-success)]">In stock</p>
+
+                            <div class="product-card-buy">
+
+                                <button type="button" name="add-to-cart" value="w4" class="btn btn-outline btn-pill btn-sm btn-atc product-card-buy-full" x-data="addToCart" @click="add()" :data-state="state">
+                                    <span class="btn-atc-idle"><i class="ph ph-handbag" aria-hidden="true"></i>Add to cart</span>
+                                    <span class="btn-atc-busy" aria-hidden="true"><i class="ph ph-circle-notch"></i></span>
+                                    <span class="btn-atc-done" aria-hidden="true"><i class="ph ph-check"></i>Added</span>
+                                </button>
+
+                            </div>
+                        </div>
+                    </li>
+                    <li class="product-card wishlist-card" data-wish="w5" x-show="!gone('w5')" x-transition.opacity.duration.300ms data-anim="fade-up" data-anim-delay="0">
+                        <div class="product-card-media">
+                            <a href="shop-product-classic.html" class="product-card-link" tabindex="-1" aria-hidden="true">
+                                <img class="product-card-img" src="assets/media/placeholder/800x800.svg" alt="Ocean blue fabric-covered 10,000 mAh power bank" width="600" height="600" loading="lazy" decoding="async">
+                            </a>
+                            <label class="wishlist-select">
+                                <input type="checkbox" class="form-check-input" name="wishlist_items[]" value="w5" x-model="sel">
+                                <span class="sr-only">Select Fabric Power Bank 10K</span>
+                            </label>
+                            <button type="button" class="wishlist-remove" @click="remove('w5')" aria-label="Remove Fabric Power Bank 10K from wishlist"><i class="ph ph-x" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="product-card-body">
+                            <div class="product-card-meta">
+                                <span class="product-card-cat">Power Banks</span>
+                                <span class="shop-meta mt-0">Added Sep 14</span>
+                            </div>
+                            <h3 class="product-card-title"><a href="shop-product-classic.html">Fabric Power Bank 10K</a></h3>
+                            <p class="product-price">
+
+                                <span>$45.00</span>
+
+                            </p>
+
+                            <p class="wishlist-stock text-[var(--color-success)]">In stock</p>
+
+                            <div class="product-card-buy">
+
+                                <button type="button" name="add-to-cart" value="w5" class="btn btn-outline btn-pill btn-sm btn-atc product-card-buy-full" x-data="addToCart" @click="add()" :data-state="state">
+                                    <span class="btn-atc-idle"><i class="ph ph-handbag" aria-hidden="true"></i>Add to cart</span>
+                                    <span class="btn-atc-busy" aria-hidden="true"><i class="ph ph-circle-notch"></i></span>
+                                    <span class="btn-atc-done" aria-hidden="true"><i class="ph ph-check"></i>Added</span>
+                                </button>
+
+                            </div>
+                        </div>
+                    </li>
+                    <li class="product-card wishlist-card" data-wish="w6" x-show="!gone('w6')" x-transition.opacity.duration.300ms data-anim="fade-up" data-anim-delay="80">
+                        <div class="product-card-media">
+                            <a href="shop-product-classic.html" class="product-card-link" tabindex="-1" aria-hidden="true">
+                                <img class="product-card-img" src="assets/media/placeholder/800x800.svg" alt="Lavender protective phone cover with a fold-out kickstand" width="600" height="600" loading="lazy" decoding="async">
+                            </a>
+                            <label class="wishlist-select">
+                                <input type="checkbox" class="form-check-input" name="wishlist_items[]" value="w6" x-model="sel">
+                                <span class="sr-only">Select Kickstand Protective Cover</span>
+                            </label>
+                            <button type="button" class="wishlist-remove" @click="remove('w6')" aria-label="Remove Kickstand Protective Cover from wishlist"><i class="ph ph-x" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="product-card-body">
+                            <div class="product-card-meta">
+                                <span class="product-card-cat">Cases</span>
+                                <span class="shop-meta mt-0">Added Sep 10</span>
+                            </div>
+                            <h3 class="product-card-title"><a href="shop-product-classic.html">Kickstand Protective Cover</a></h3>
+                            <p class="product-price">
+
+                                <span>$35.00</span>
+
+                            </p>
+
+                            <p class="wishlist-stock text-muted">Back in October</p>
+
+                            <div class="product-card-buy">
+
+                                <button type="button" class="btn btn-outline btn-pill btn-sm product-card-buy-full" x-data="{ on: false }" @click="on = true" :aria-pressed="on">
+                                    <span x-show="!on" class="inline-flex items-center gap-2"><i class="ph ph-bell-simple" aria-hidden="true"></i>Notify me</span>
+                                    <span x-show="on" x-cloak class="inline-flex items-center gap-2"><i class="ph ph-check" aria-hidden="true"></i>We&rsquo;ll e-mail you</span>
+                                </button>
+
+                            </div>
+                        </div>
+                    </li>
+                    <li class="product-card wishlist-card" data-wish="w7" x-show="!gone('w7')" x-transition.opacity.duration.300ms data-anim="fade-up" data-anim-delay="160">
+                        <div class="product-card-media">
+                            <a href="shop-product-classic.html" class="product-card-link" tabindex="-1" aria-hidden="true">
+                                <img class="product-card-img" src="assets/media/placeholder/800x800.svg" alt="Silver round smartwatch on a sand leather strap" width="600" height="600" loading="lazy" decoding="async">
+                            </a>
+                            <label class="wishlist-select">
+                                <input type="checkbox" class="form-check-input" name="wishlist_items[]" value="w7" x-model="sel">
+                                <span class="sr-only">Select Classic Round Smartwatch</span>
+                            </label>
+                            <button type="button" class="wishlist-remove" @click="remove('w7')" aria-label="Remove Classic Round Smartwatch from wishlist"><i class="ph ph-x" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="product-card-body">
+                            <div class="product-card-meta">
+                                <span class="product-card-cat">Smartwatches</span>
+                                <span class="shop-meta mt-0">Added Sep 6</span>
+                            </div>
+                            <h3 class="product-card-title"><a href="shop-product-classic.html">Classic Round Smartwatch</a></h3>
+                            <p class="product-price">
+
+                                <span>$249.00</span>
+
+                            </p>
+
+                            <p class="wishlist-stock text-[var(--color-success)]">In stock</p>
+
+                            <div class="product-card-buy">
+
+                                <button type="button" name="add-to-cart" value="w7" class="btn btn-outline btn-pill btn-sm btn-atc product-card-buy-full" x-data="addToCart" @click="add()" :data-state="state">
+                                    <span class="btn-atc-idle"><i class="ph ph-handbag" aria-hidden="true"></i>Add to cart</span>
+                                    <span class="btn-atc-busy" aria-hidden="true"><i class="ph ph-circle-notch"></i></span>
+                                    <span class="btn-atc-done" aria-hidden="true"><i class="ph ph-check"></i>Added</span>
+                                </button>
+
+                            </div>
+                        </div>
+                    </li>
+                    <li class="product-card wishlist-card" data-wish="w8" x-show="!gone('w8')" x-transition.opacity.duration.300ms data-anim="fade-up" data-anim-delay="240">
+                        <div class="product-card-media">
+                            <a href="shop-product-classic.html" class="product-card-link" tabindex="-1" aria-hidden="true">
+                                <img class="product-card-img" src="assets/media/placeholder/800x800.svg" alt="Coiled black 3 m USB-C data cable" width="600" height="600" loading="lazy" decoding="async">
+                            </a>
+                            <label class="wishlist-select">
+                                <input type="checkbox" class="form-check-input" name="wishlist_items[]" value="w8" x-model="sel">
+                                <span class="sr-only">Select Pro USB-C Data Cable 3m</span>
+                            </label>
+                            <button type="button" class="wishlist-remove" @click="remove('w8')" aria-label="Remove Pro USB-C Data Cable 3m from wishlist"><i class="ph ph-x" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="product-card-body">
+                            <div class="product-card-meta">
+                                <span class="product-card-cat">Cables</span>
+                                <span class="shop-meta mt-0">Added Aug 30</span>
+                            </div>
+                            <h3 class="product-card-title"><a href="shop-product-classic.html">Pro USB-C Data Cable 3m</a></h3>
+                            <p class="product-price">
+
+                                <span>$69.00</span>
+
+                            </p>
+
+                            <p class="wishlist-stock text-[var(--color-success)]">In stock</p>
+
+                            <div class="product-card-buy">
+
+                                <button type="button" name="add-to-cart" value="w8" class="btn btn-outline btn-pill btn-sm btn-atc product-card-buy-full" x-data="addToCart" @click="add()" :data-state="state">
+                                    <span class="btn-atc-idle"><i class="ph ph-handbag" aria-hidden="true"></i>Add to cart</span>
+                                    <span class="btn-atc-busy" aria-hidden="true"><i class="ph ph-circle-notch"></i></span>
+                                    <span class="btn-atc-done" aria-hidden="true"><i class="ph ph-check"></i>Added</span>
+                                </button>
+
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Empty wishlist -->
+                <div class="empty-state py-10" x-show="!count" x-transition.opacity.duration.400ms x-cloak>
+                    <span class="empty-state-icon"><i class="ph-light ph-heart" aria-hidden="true"></i></span>
+                    <h2 class="shop-heading mt-10">Your wishlist is empty</h2>
+                    <p class="mt-3 text-soft">Tap the heart on anything you like and it waits for you here, on every device you sign in on.</p>
+                    <div class="mt-8 flex flex-wrap justify-center gap-3">
+                        <a href="shop-category-sidebar.html" class="btn btn-dark btn-pill">Discover the shop <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                        <button type="button" class="btn btn-outline btn-pill" x-show="undoKeys.length" @click="undo()">Undo last removal</button>
+                    </div>
+                </div>
+
+                <p class="shop-meta mt-12 flex items-center justify-center gap-2 text-center" x-show="count"><i class="ph ph-bell-simple-ringing" aria-hidden="true"></i>Price drops and restocks are sent to jordan@example.com. <a href="shop-account.html#account-details" class="font-medium underline underline-offset-4 hover:text-[var(--color-text)]">Change</a></p>
+            </form>
+        </section>
+
+        <section class="shop-ui border-t border-default" aria-label="Why shop with us">
+            <div class="container">
+                <ul class="usp-strip" data-anim-stagger="80">
+                    <li class="usp-item" data-anim="fade-up">
+                        <i class="ph-light ph-truck usp-icon" aria-hidden="true"></i>
+                        <h3 class="usp-title">Free shipping</h3>
+                        <p class="usp-text">Every order over $400 ships free, tracked from our door to yours.</p>
+                        <a href="faq.html" class="usp-link">Shipping details <i class="ph ph-caret-right" aria-hidden="true"></i></a>
+                    </li>
+                    <li class="usp-item" data-anim="fade-up">
+                        <i class="ph-light ph-arrow-u-up-left usp-icon" aria-hidden="true"></i>
+                        <h3 class="usp-title">30-day returns</h3>
+                        <p class="usp-text">Changed your mind? Send it back within 30 days, the label is on us.</p>
+                        <a href="faq.html" class="usp-link">Return policy <i class="ph ph-caret-right" aria-hidden="true"></i></a>
+                    </li>
+                    <li class="usp-item" data-anim="fade-up">
+                        <i class="ph-light ph-shield-check usp-icon" aria-hidden="true"></i>
+                        <h3 class="usp-title">2-year warranty</h3>
+                        <p class="usp-text">Every accessory is covered for two years, with a free swap if anything fails.</p>
+                        <a href="faq.html" class="usp-link">Warranty terms <i class="ph ph-caret-right" aria-hidden="true"></i></a>
+                    </li>
+                    <li class="usp-item" data-anim="fade-up">
+                        <i class="ph-light ph-lock-key usp-icon" aria-hidden="true"></i>
+                        <h3 class="usp-title">Secure checkout</h3>
+                        <p class="usp-text">Payments are encrypted end to end, and we never keep your card.</p>
+                        <a href="faq.html" class="usp-link">Payment options <i class="ph ph-caret-right" aria-hidden="true"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="site-footer site-footer--dark footer-shop-help isolate overflow-hidden">
+
+            <div class="glow -left-40 -top-48" style="--glow-opacity: .35" aria-hidden="true"></div>
+
+            <div class="footer-main">
+                <div class="container">
+                    <div class="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.7fr]">
+
+                        <!-- Help -->
+                        <div class="flex flex-col gap-5" data-anim="fade-up">
+                            <h3 class="footer-shop-title text-[1.375rem]">Need a hand?</h3>
+                            <p class="footer-detail max-w-[36ch]">Pick up today at the store nearest you, or talk to a real person — we answer in minutes, not days. <a href="#" class="font-semibold">Find a store</a></p>
+                            <div>
+                                <a href="tel:+15550142200" class="footer-contact-item"><i class="ph ph-phone" aria-hidden="true"></i>+1 (555) 014-2200</a>
+                                <a href="mailto:care@framo.store" class="footer-contact-item"><i class="ph ph-envelope-simple" aria-hidden="true"></i>care@framo.store</a>
+                            </div>
+                            <ul class="social-list" role="list">
+                                <li><a href="#" aria-label="Instagram" data-social="instagram" class="social-link social-link--circle social-link--outline social-link--hover-lift"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a></li>
+                                <li><a href="#" aria-label="TikTok" data-social="tiktok" class="social-link social-link--circle social-link--outline social-link--hover-lift"><i class="ph ph-tiktok-logo" aria-hidden="true"></i></a></li>
+                                <li><a href="#" aria-label="YouTube" data-social="youtube" class="social-link social-link--circle social-link--outline social-link--hover-lift"><i class="ph ph-youtube-logo" aria-hidden="true"></i></a></li>
+                                <li><a href="#" aria-label="Pinterest" data-social="pinterest" class="social-link social-link--circle social-link--outline social-link--hover-lift"><i class="ph ph-pinterest-logo" aria-hidden="true"></i></a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Company -->
+                        <nav class="footer-acc" x-data="{ open: false }" :class="open ? 'is-open' : 'is-shut'" aria-labelledby="fsh-col-company" data-anim="fade-up" data-anim-delay="80">
+                            <button type="button" class="footer-acc-toggle" id="fsh-col-company" @click="open = !open" :aria-expanded="open">Company <i class="ph ph-plus footer-acc-caret" aria-hidden="true"></i></button>
+                            <div class="footer-acc-body">
+                                <ul class="footer-links footer-links--slide">
+                                    <li><a href="about-company.html">About us</a></li>
+                                    <li><a href="contact-hub.html">Contact</a></li>
+                                    <li><a href="#">Store finder</a></li>
+                                    <li><a href="#">Careers</a></li>
+                                    <li><a href="faq.html">FAQ</a></li>
+                                </ul>
+                            </div>
+                        </nav>
+
+                        <!-- Shop -->
+                        <nav class="footer-acc" x-data="{ open: false }" :class="open ? 'is-open' : 'is-shut'" aria-labelledby="fsh-col-shop" data-anim="fade-up" data-anim-delay="160">
+                            <button type="button" class="footer-acc-toggle" id="fsh-col-shop" @click="open = !open" :aria-expanded="open">Shop <i class="ph ph-plus footer-acc-caret" aria-hidden="true"></i></button>
+                            <div class="footer-acc-body">
+                                <ul class="footer-links footer-links--slide">
+                                    <li><a href="shop-category-sidebar.html">New arrivals</a></li>
+                                    <li><a href="shop-category-sidebar.html">Best sellers</a></li>
+                                    <li><a href="shop-loop-deal-countdown.html">Deals of the week</a></li>
+                                    <li><a href="shop-product-bundle.html">Bundles</a></li>
+                                    <li><a href="shop-categories.html">All categories</a></li>
+                                </ul>
+                            </div>
+                        </nav>
+
+                        <!-- Newsletter -->
+                        <div class="md:col-span-2 lg:col-span-1" data-anim="fade-up" data-anim-delay="240">
+                            <span class="footer-perk"><i class="ph-bold ph-gift" aria-hidden="true"></i>A welcome gift</span>
+                            <h3 class="footer-shop-title mt-4 text-[1.375rem]">10% off your first order</h3>
+                            <p class="footer-detail mt-3 mb-5 max-w-[40ch]">Sign up for early access to sales, restock alerts and free-shipping weekends.</p>
+
+                            <form x-data="formValidate()" novalidate @submit.prevent="onSubmit($event)">
+                                <div class="footer-subscribe footer-subscribe--boxed footer-subscribe--label">
+                                    <input id="fsh-email" name="email" type="email" placeholder="Your email address" aria-label="Email address" aria-describedby="fsh-email-msg" autocomplete="email" required @blur="check($event.target)" @input="check($event.target)">
+                                    <button type="submit">Sign up <i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+                                </div>
+                                <span class="footer-subscribe-msg" id="fsh-email-msg">
+                                    <span x-show="!errors.email &amp;&amp; !sent">By signing up you accept the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</span>
+                                    <span class="footer-subscribe-msg--error" x-show="errors.email" x-text="errors.email" x-cloak></span>
+                                    <span class="footer-subscribe-msg--ok" x-show="sent" x-cloak>Welcome aboard — your code is on its way.</span>
+                                </span>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="footer-bottom">
+                <div class="container footer-shop-bar py-7">
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <div class="footer-region" x-data="{ open: false }" @keydown.escape="open = false" @click.outside="open = false">
+                            <button type="button" class="footer-region-toggle" @click="open = !open" :aria-expanded="open" aria-expanded="false" aria-haspopup="true" aria-label="Country and currency">
+                                <i class="ph ph-globe-hemisphere-west" aria-hidden="true"></i>
+                                <span>United States · USD $</span>
+                                <i class="ph ph-caret-up footer-region-caret" aria-hidden="true"></i>
+                            </button>
+                            <div class="footer-region-menu" x-show="open" x-transition.opacity.origin.bottom x-cloak role="menu" aria-label="Country and currency">
+                                <span class="nav-region-title">Ship to</span>
+                                <a href="#" class="nav-lang-item" role="menuitem" aria-current="true">United States · USD $ <i class="ph ph-check nav-lang-check" aria-hidden="true"></i></a>
+                                <a href="#" class="nav-lang-item" role="menuitem">Canada · CAD $ <i class="ph ph-check nav-lang-check" aria-hidden="true"></i></a>
+                                <a href="#" class="nav-lang-item" role="menuitem">United Kingdom · GBP £ <i class="ph ph-check nav-lang-check" aria-hidden="true"></i></a>
+                                <a href="#" class="nav-lang-item" role="menuitem">Germany · EUR € <i class="ph ph-check nav-lang-check" aria-hidden="true"></i></a>
+                                <a href="#" class="nav-lang-item" role="menuitem">Australia · AUD $ <i class="ph ph-check nav-lang-check" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        <span>&copy; 2026 Framo Store. All rights reserved.</span>
+                    </div>
+                    <ul class="pay-marks" aria-label="Payment methods we accept">
+                        <li class="pay-mark pay-mark--visa"><span>VISA</span></li>
+                        <li class="pay-mark pay-mark--mc" aria-label="Mastercard"><span class="pay-mark-circles" aria-hidden="true"><i></i><i></i></span></li>
+                        <li class="pay-mark" aria-label="PayPal"><i class="ph-fill ph-paypal-logo" aria-hidden="true"></i></li>
+                        <li class="pay-mark" aria-label="Apple Pay"><i class="ph-fill ph-apple-logo" aria-hidden="true"></i><span>Pay</span></li>
+                        <li class="pay-mark" aria-label="Google Pay"><i class="ph-bold ph-google-logo" aria-hidden="true"></i><span>Pay</span></li>
+                    </ul>
+                </div>
+            </div>
+
+        </footer>
+
+        <!-- Back to top button -->
+        <button data-back-top aria-label="Back to top" class="back-to-top fixed bottom-8 right-8 w-11 h-11 rounded-full flex items-center justify-center cursor-pointer border-0 text-white bg-primary shadow-token-lg z-sticky">
+            <i class="ph ph-arrow-up"></i>
+        </button>
+
+        <script defer src="assets/js/vendor.js"></script>
+        <script defer src="assets/js/vendor-swiper.js"></script>
+        <script defer src="assets/js/shop.js"></script>
+        <script defer src="assets/js/main.js"></script>
+    </body>
+</html>
