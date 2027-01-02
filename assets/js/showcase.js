@@ -2803,9 +2803,9 @@
             id: 'cafe-1',
             name: 'Café & Bakery',
             categories: ['hospitality'],
-            page: 'demo-cafe-1.html',
+            page: 'index.html',
             pages: [
-                'demo-cafe-1.html',
+                'index.html',
                 'demo-cafe-1-menu.html',
                 'demo-cafe-1-shop.html',
                 'demo-cafe-1-product.html',
