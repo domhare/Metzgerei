@@ -74,8 +74,8 @@
 
                                     <div class="megamenu-col">
                                         <div class="megamenu-col-title">Partyservice</div>
-                                        <a href="demo-cafe-1-catering.html#pastry-platter" class="megamenu-item" data-meta="64 €">Wurst- &amp; Käseplatte</a>
-                                        <a href="demo-cafe-1-catering.html#coffee-box" class="megamenu-item" data-meta="55 €">Warmes Buffet ab 10 Personen</a>
+                                        <a href="demo-cafe-1-catering.html#pastry-platter" class="megamenu-item is-struck" data-meta="64 €"><s>Wurst- &amp; Käseplatte</s></a>
+                                        <a href="demo-cafe-1-catering.html#coffee-box" class="megamenu-item is-struck" data-meta="180 €"><s>Warmes Buffet ab 10 Personen</s></a>
                                         <a href="demo-cafe-1-catering.html" class="megamenu-item" data-meta="48 Std. Vorlauf">Partyservice anfragen</a>
                                     </div>
 
@@ -336,40 +336,164 @@
                         <li id="coffee-box" class="scroll-mt-28" data-anim="fade-up">
                             <div class="custom-offer">
                                 <span class="custom-photo aspect-3/2"><img src="assets/media/placeholder/1002x1002.svg" alt="Ein warmes Buffet mit Braten, Spätzle und Gemüse in Warmhaltebehältern" width="1002" height="1002" loading="lazy" class="object-[50%_45%]"></span>
-                                <span class="custom-offer-price"><b>180 €</b> für 10 Personen</span>
-                                <h2 class="mt-6 mb-0 text-[1.75rem] tracking-[-0.015em] leading-tight">Warmes Buffet ab 10 Personen</h2>
-                                <p class="mt-2 mb-0 text-text-soft">Zum Beispiel Schweinebraten und Geschnetzeltes, mit Spätzle, Gemüse und Soße. Geliefert in Warmhaltebehältern.</p>
+                                <span class="custom-offer-price is-struck"><b><s>180 €</s></b> <s>für 10 Personen</s></span>
+                                <h2 class="mt-6 mb-0 text-[1.75rem] tracking-[-0.015em] leading-tight"><s>Warmes Buffet ab 10 Personen</s></h2>
+                                <p class="mt-2 mb-0 text-text-soft"><s>Zum Beispiel Schweinebraten und Geschnetzeltes, mit Spätzle, Gemüse und Soße. Geliefert in Warmhaltebehältern.</s></p>
                             </div>
                         </li>
                         <li id="pastry-platter" class="scroll-mt-28" data-anim="fade-up" data-anim-delay="120">
                             <div class="custom-offer">
                                 <span class="custom-photo aspect-3/2"><img src="assets/media/placeholder/1001x1002.svg" alt="Eine Wurst- und Käseplatte von oben, mit Schinkenröllchen, Salami, Trauben und Radieschen" width="1001" height="1002" loading="lazy"></span>
-                                <span class="custom-offer-price"><b>64 €</b> für 10 Personen</span>
-                                <h2 class="mt-6 mb-0 text-[1.75rem] tracking-[-0.015em] leading-tight">Wurst- &amp; Käseplatte</h2>
-                                <p class="mt-2 mb-0 text-text-soft">Hausgemachter Aufschnitt, gekochter und geräucherter Schinken, Salami und Käse, garniert und servierfertig.</p>
+                                <span class="custom-offer-price is-struck"><b><s>64 €</s></b> <s>für 10 Personen</s></span>
+                                <h2 class="mt-6 mb-0 text-[1.75rem] tracking-[-0.015em] leading-tight"><s>Wurst- &amp; Käseplatte</s></h2>
+                                <p class="mt-2 mb-0 text-text-soft"><s>Hausgemachter Aufschnitt, gekochter und geräucherter Schinken, Salami und Käse, garniert und servierfertig.</s></p>
                             </div>
                         </li>
                     </ul>
                 </div>
             </section>
 
-            <!-- MORE - the rest of the catering list on the printed board, beside a short head. Edit: the title, the lead, each row (name, note, price) -->
+            <!-- PREISLISTE - die echten Partyservice-Preise. Bearbeiten: je Zeile Name, Hinweis und Preis. Durchgestrichene Artikel (<s>) sind derzeit nicht im Angebot -->
             <section id="cf-ct-more" class="py-(--section-space) bg-soft" aria-labelledby="cf-ct-more-title">
-                <div class="container grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:items-center">
-                    <div>
-                        <p class="eyebrow m-0" data-anim="fade-up">Alles im Überblick</p>
-                        <h2 id="cf-ct-more-title" class="mt-4 mb-0 text-[clamp(2.5rem,1.4rem+3.4vw,4.5rem)] leading-[0.98] tracking-[-0.02em] text-balance" data-anim="fade-up" data-anim-delay="80">Dazu Salate, <span class="custom-soft">dazu Brot.</span></h2>
-                        <p class="mt-5 mb-0 text-lg text-text-soft max-w-[28rem] text-pretty" data-anim="fade-up" data-anim-delay="140">Alles lässt sich frei kombinieren. Nennen Sie uns die Personenzahl, wir rechnen die Mengen aus.</p>
+                <div class="container">
+                    <div class="grid gap-6 mb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end">
+                        <div>
+                            <p class="eyebrow m-0" data-anim="fade-up">Alle Preise im Überblick</p>
+                            <h2 id="cf-ct-more-title" class="mt-4 mb-0 text-[clamp(2.5rem,1.4rem+3.4vw,4.5rem)] leading-[0.98] tracking-[-0.02em] text-balance" data-anim="fade-up" data-anim-delay="80">Vom Spanferkel <span class="custom-soft">bis zum Dessert.</span></h2>
+                        </div>
+                        <p class="m-0 text-lg text-text-soft text-pretty" data-anim="fade-up" data-anim-delay="140">Die passende Soße ist bei allen Fleischgerichten inklusive. Sonntags ist nur Abholung möglich, bis 12 Uhr.</p>
                     </div>
-                    <div class="custom-case" data-anim="fade-up" data-anim-delay="120">
-                        <ul class="grid gap-6 m-0 p-0 list-none" role="list">
-                            <li class="custom-case-row"><span><b>Feier-Paket für 10</b><small>Warmes Buffet, Wurst- &amp; Käseplatte und Brotkorb</small></span><span class="custom-case-price">259 €</span></li>
-                            <li class="custom-case-row"><span><b>Warmes Buffet</b><small>Zwei Hauptgerichte, zwei Beilagen und Soße, für 10 Personen</small></span><span class="custom-case-price">180 €</span></li>
-                            <li class="custom-case-row"><span><b>Wurst- &amp; Käseplatte</b><small>Garniert und servierfertig, für 10 Personen</small></span><span class="custom-case-price">64 €</span></li>
-                            <li class="custom-case-row"><span><b>Brotkorb</b><small>Brot, Brötchen und Butter, für 10 Personen</small></span><span class="custom-case-price">28 €</span></li>
-                            <li class="custom-case-row"><span><b>Salatbuffet</b><small>Kartoffelsalat, Krautsalat und Blattsalate, für 10 Personen</small></span><span class="custom-case-price">45 €</span></li>
-                        </ul>
-                        <p class="custom-case-head mt-8 pt-6 mb-0 border-0 text-[0.9375rem] text-text-soft">Beispielpreise. Spanferkel, Grillbuffet und Fingerfood bieten wir Ihnen gern auf Anfrage an. Lieferung und Aufbau nach Absprache.</p>
+                    <div class="grid gap-6 lg:grid-cols-2 lg:items-start lg:gap-8">
+                        <div class="grid gap-6 lg:gap-8">
+                            <article class="custom-case" data-anim="fade-up">
+                                <div class="custom-case-head flex flex-wrap items-baseline justify-between gap-3 pb-5 mb-7">
+                                    <h3 class="m-0 text-[1.875rem] tracking-[-0.015em]">Unsere Dauerbrenner</h3>
+                                    <p class="m-0 text-[0.9375rem] font-semibold text-text-soft">ab 10 Personen je Gericht</p>
+                                </div>
+                                <ul class="grid gap-5 m-0 p-0 list-none" role="list">
+                                <li class="custom-case-row"><span><b>Spanferkelbraten</b><small>Von der Keule, ab 30 Personen auch ein ganzes Spanferkel</small></span><span class="custom-case-price">17,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Kalbsbraten</b><small>Von der Kalbsschulter</small></span><span class="custom-case-price">19,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Burgunderbraten</b><small>Rinderbraten in feiner Rotweinsoße</small></span><span class="custom-case-price">18,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Krustenbraten</b><small>Vom Schweinebauch oder von der Schulter</small></span><span class="custom-case-price">15,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Rollbraten</b><small>Vom Schweinehals</small></span><span class="custom-case-price">15,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Festtagsfilet im Brätmantel</b><small>Pfifferling-, Tomate-Mozzarella- und Bratwurstmantel</small></span><span class="custom-case-price">17,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Gemüselasagne</b><small>Vegetarisch</small></span><span class="custom-case-price">8,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Hackfleisch-Lasagne</b><small>Mit gemischtem Hackfleisch</small></span><span class="custom-case-price">9,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Putenrollbraten, gefüllt</b><small>Mit Brät-Gemüse-Füllung</small></span><span class="custom-case-price">15,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Lachsfilet auf Gemüsebett</b><small>In feiner Kerbel-Rahmsoße</small></span><span class="custom-case-price">18,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Zwiebelfleisch vom Rind</b><small>Klassisch von der Rinderhüfte</small></span><span class="custom-case-price">17,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Kalbs-Rahmgeschnetzeltes</b><small>Mit oder ohne Champignons</small></span><span class="custom-case-price">18,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Beef Stroganoff</b><small>Mit Champignons, saurer Gurke und Speck</small></span><span class="custom-case-price">18,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Rindergulasch</b><small>Nach altem Hausrezept gekocht</small></span><span class="custom-case-price">16,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Hähnchen-Curry</b><small>Mit Hähnchenbrust, Paprika und Zucchini in feiner Kokos-Currysoße</small></span><span class="custom-case-price">16,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Spare Ribs</b><small>Inklusive BBQ-Soße</small></span><span class="custom-case-price">12,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Kässpatzen</b><small>Mit hausgemachten Spätzle</small></span><span class="custom-case-price">9,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Puten-Schnitzel</b><small>Von der Putenbrust</small></span><span class="custom-case-price">10,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Schnitzel Wiener Art</b><small>Von der Schweine-Oberschale</small></span><span class="custom-case-price">9,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Kinderschnitzel</b><small>Vom Schwein oder von der Pute, ca. 12 cm Durchmesser</small></span><span class="custom-case-price">5,00 €</span></li>
+                                </ul>
+                            </article>
+                            <article class="custom-case" data-anim="fade-up">
+                                <div class="custom-case-head flex flex-wrap items-baseline justify-between gap-3 pb-5 mb-7">
+                                    <h3 class="m-0 text-[1.875rem] tracking-[-0.015em]">Suppen</h3>
+                                </div>
+                                <ul class="grid gap-5 m-0 p-0 list-none" role="list">
+                                <li class="custom-case-row"><span><b>Kartoffelsuppe</b></span><span class="custom-case-price">5,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Hochzeitssuppe</b><small>Mit 2 Einlagen Ihrer Wahl</small></span><span class="custom-case-price">5,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Kürbissuppe</b><small>Saisonal erhältlich</small></span><span class="custom-case-price">6,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Gulaschsuppe</b><small>Kenner lieben sie!</small></span><span class="custom-case-price">6,50 €</span></li>
+                                </ul>
+                            </article>
+                            <article class="custom-case" data-anim="fade-up">
+                                <div class="custom-case-head flex flex-wrap items-baseline justify-between gap-3 pb-5 mb-7">
+                                    <h3 class="m-0 text-[1.875rem] tracking-[-0.015em]">Desserts im WECK-Glas</h3>
+                                    <p class="m-0 text-[0.9375rem] font-semibold text-text-soft">ab 10 Gläsern je Sorte</p>
+                                </div>
+                                <ul class="grid gap-5 m-0 p-0 list-none" role="list">
+                                <li class="custom-case-row"><span><b>Panna Cotta</b><small>Mit feiner Himbeersoße</small></span><span class="custom-case-price">3,20 €</span></li>
+                                <li class="custom-case-row"><span><b>Schokomousse</b><small>Mit Schokostückchen</small></span><span class="custom-case-price">3,20 €</span></li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div class="grid gap-6 lg:gap-8">
+                            <article class="custom-case" data-anim="fade-up">
+                                <div class="custom-case-head flex flex-wrap items-baseline justify-between gap-3 pb-5 mb-7">
+                                    <h3 class="m-0 text-[1.875rem] tracking-[-0.015em]">Beilagen</h3>
+                                    <p class="m-0 text-[0.9375rem] font-semibold text-text-soft">ab 10 Personen je Beilage</p>
+                                </div>
+                                <ul class="grid gap-5 m-0 p-0 list-none" role="list">
+                                <li class="custom-case-row"><span><b>Gemüsepfanne „mediterran“</b><small>Mit Kartoffel, Paprika, Fenchel, Aubergine, Zucchini und Zwiebeln</small></span><span class="custom-case-price">4,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Eierspätzle</b><small>Als Einzelbeilage rechnen wir 250 g pro Person</small></span><span class="custom-case-price">3,20 €</span></li>
+                                <li class="custom-case-row"><span><b>Kartoffelknödel</b><small>2 Stück, je ca. 90 g</small></span><span class="custom-case-price">3,20 €</span></li>
+                                <li class="custom-case-row"><span><b>Semmelknödel</b><small>2 Stück, je ca. 90 g</small></span><span class="custom-case-price">3,20 €</span></li>
+                                <li class="custom-case-row"><span><b>Kartoffel-Gratin</b><small>Mit Gemüse und Sahnesoße verfeinert</small></span><span class="custom-case-price">4,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Rosmarin-Kartoffeln</b><small>Kleine Ofenkartoffel-Würfel mit Rosmarin und Olivenöl</small></span><span class="custom-case-price">3,20 €</span></li>
+                                <li class="custom-case-row"><span><b>Kaisergemüse</b><small>Passt zu fast allen Fleischgerichten</small></span><span class="custom-case-price">2,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Blaukraut</b><small>Mit Gänseschmalz und Orangen verfeinert</small></span><span class="custom-case-price">2,50 €</span></li>
+                                </ul>
+                            </article>
+                            <article class="custom-case" data-anim="fade-up">
+                                <div class="custom-case-head flex flex-wrap items-baseline justify-between gap-3 pb-5 mb-7">
+                                    <h3 class="m-0 text-[1.875rem] tracking-[-0.015em]">Salate &amp; Vorspeisen</h3>
+                                    <p class="m-0 text-[0.9375rem] font-semibold text-text-soft">ab 10 Portionen je Artikel</p>
+                                </div>
+                                <ul class="grid gap-5 m-0 p-0 list-none" role="list">
+                                <li class="custom-case-row"><span><b>Kartoffelsalat</b><small>Täglich frisch zubereitet, ohne Zwiebeln</small></span><span class="custom-case-price">3,20 €</span></li>
+                                <li class="custom-case-row"><span><b>Krautsalat</b><small>Mit Kümmel</small></span><span class="custom-case-price">3,20 €</span></li>
+                                <li class="custom-case-row"><span><b>Gemischte Salatplatte</b><small>Mit grünem Salat, Paprika, Gurke, Tomate und mehr</small></span><span class="custom-case-price">3,20 €</span></li>
+                                <li class="custom-case-row"><span><b>Karottensalat</b><small>Mit Meerrettich verfeinert</small></span><span class="custom-case-price">3,20 €</span></li>
+                                <li class="custom-case-row"><span><b>Antipasti-Platte</b><small>Gebratene Paprika, Aubergine, Zucchini und Champignons</small></span><span class="custom-case-price">8,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Vitello Tonnato</b><small>Feinstes Kalbfleisch in Thunfisch-Kapernsoße</small></span><span class="custom-case-price">9,50 €</span></li>
+                                </ul>
+                            </article>
+                            <article class="custom-case" data-anim="fade-up">
+                                <div class="custom-case-head flex flex-wrap items-baseline justify-between gap-3 pb-5 mb-7">
+                                    <h3 class="m-0 text-[1.875rem] tracking-[-0.015em]">Canapés &amp; Fingerfood</h3>
+                                    <p class="m-0 text-[0.9375rem] font-semibold text-text-soft">ab 10 Teilen je Artikel</p>
+                                </div>
+                                <ul class="grid gap-5 m-0 p-0 list-none" role="list">
+                                <li class="custom-case-row"><span><b>Canapé oder ½ Gourmet-Semmel</b><small>Mit Schinken oder Salami</small></span><span class="custom-case-price">3,20 €</span></li>
+                                <li class="custom-case-row"><span><b>Canapé oder ½ Gourmet-Semmel</b><small>Mit Frischwurst oder Käse</small></span><span class="custom-case-price">3,20 €</span></li>
+                                <li class="custom-case-row"><span><b>Canapé oder ½ Gourmet-Semmel</b><small>Mit Roastbeef, Lachs oder Forelle</small></span><span class="custom-case-price">3,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Blätterteig-Hörnchen, gefüllt</b><small>Auch vegetarisch</small></span><span class="custom-case-price">2,80 €</span></li>
+                                <li class="custom-case-row"><span><b>Mini-Sandwich</b><small>Mit Schnitzel oder Fleischpflanzerl</small></span><span class="custom-case-price">3,00 €</span></li>
+                                <li class="custom-case-row"><span><b>Kartoffelkrusteln mit Räucherlachs</b><small>Wahlweise auch mit Roastbeef</small></span><span class="custom-case-price">3,80 €</span></li>
+                                <li class="custom-case-row"><span><b>Feinkostsalate im WECK-Glas</b><small>Nudelsalat „Caprese“ und „Sommerbrise“, Tomate-Mozzarella, Hirtensalat und viele andere</small></span><span class="custom-case-price">3,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Speckpflaumen</b><small>Der Appetizer für Stehempfänge</small></span><span class="custom-case-price">1,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Mini-Plundergebäck</b><small>5-fach sortiert</small></span><span class="custom-case-price">2,20 €</span></li>
+                                <li class="custom-case-row"><span><b>Riesenbreze, gemischt belegt</b><small>Für 12 Personen, mit Frischwurst, Salami, Schinken und Käse</small></span><span class="custom-case-price">70,00 €</span></li>
+                                <li class="custom-case-row"><span><b>Riesenbreze mit Räucherlachs</b><small>Für 12 Personen, mit Frischwurst, Salami, Schinken, Käse und Räucherlachs</small></span><span class="custom-case-price">80,00 €</span></li>
+                                </ul>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-2 lg:items-start lg:gap-8">
+                            <article class="custom-case" data-anim="fade-up">
+                                <div class="custom-case-head flex flex-wrap items-baseline justify-between gap-3 pb-5 mb-7">
+                                    <h3 class="m-0 text-[1.875rem] tracking-[-0.015em]">Service &amp; Verleih</h3>
+                                </div>
+                                <ul class="grid gap-5 m-0 p-0 list-none" role="list">
+                                <li class="custom-case-row"><span><b>Servicepersonal</b><small>Pro Stunde, inklusive An- und Abfahrtszeit</small></span><span class="custom-case-price">45,00 €</span></li>
+                                <li class="custom-case-row"><span><b>Geschirrverleih</b><small>Pro Teil, mit Endreinigung</small></span><span class="custom-case-price">0,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Biertischgarnituren</b><small>Pro Garnitur</small></span><span class="custom-case-price">8,00 €</span></li>
+                                <li class="custom-case-row"><span><b>Bistrotische</b><small>Pro Stück</small></span><span class="custom-case-price">6,00 €</span></li>
+                                <li class="custom-case-row"><span><b>Tischdecken</b><small>Pro Stück, mit Endreinigung</small></span><span class="custom-case-price">7,50 €</span></li>
+                                <li class="custom-case-row"><span><b>Hussen für Bistrotische</b><small>Pro Stück, mit Endreinigung</small></span><span class="custom-case-price">7,50 €</span></li>
+                                </ul>
+                            </article>
+                            <article class="custom-case" data-anim="fade-up">
+                                <div class="custom-case-head flex flex-wrap items-baseline justify-between gap-3 pb-5 mb-7">
+                                    <h3 class="m-0 text-[1.875rem] tracking-[-0.015em]">Weitere Angebote</h3>
+                                    <p class="m-0 text-[0.9375rem] font-semibold text-text-soft">derzeit nicht im Angebot</p>
+                                </div>
+                                <ul class="grid gap-5 m-0 p-0 list-none" role="list">
+                                <li class="custom-case-row"><span><b><s>Feier-Paket für 10</s></b><small><s>Warmes Buffet, Wurst- &amp; Käseplatte und Brotkorb</s></small></span><span class="custom-case-price"><s>259 €</s></span></li>
+                                <li class="custom-case-row"><span><b><s>Warmes Buffet</s></b><small><s>Zwei Hauptgerichte, zwei Beilagen und Soße, für 10 Personen</s></small></span><span class="custom-case-price"><s>180 €</s></span></li>
+                                <li class="custom-case-row"><span><b><s>Wurst- &amp; Käseplatte</s></b><small><s>Garniert und servierfertig, für 10 Personen</s></small></span><span class="custom-case-price"><s>64 €</s></span></li>
+                                <li class="custom-case-row"><span><b><s>Brotkorb</s></b><small><s>Brot, Brötchen und Butter, für 10 Personen</s></small></span><span class="custom-case-price"><s>28 €</s></span></li>
+                                <li class="custom-case-row"><span><b><s>Salatbuffet</s></b><small><s>Kartoffelsalat, Krautsalat und Blattsalate, für 10 Personen</s></small></span><span class="custom-case-price"><s>45 €</s></span></li>
+                                </ul>
+                            </article>
                     </div>
                 </div>
             </section>
@@ -447,7 +571,7 @@
                         </div>
                         <div class="form-group">
                             <label class="custom-builder-label" for="cf-ct-notes">Was darf es sein? <span class="font-normal text-text-soft">(optional)</span></label>
-                            <textarea id="cf-ct-notes" name="notes" rows="3" class="form-textarea" maxlength="600" placeholder="Warmes Buffet mit zwei Hauptgerichten, dazu eine Wurst- und Käseplatte. Zwei Gäste essen vegetarisch."></textarea>
+                            <textarea id="cf-ct-notes" name="notes" rows="3" class="form-textarea" maxlength="600" placeholder="Burgunderbraten und Kässpatzen, dazu Blaukraut und gemischte Salatplatte. Zwei Gäste essen vegetarisch."></textarea>
                         </div>
                         <div class="alert alert-success" x-show="sent" x-cloak role="status">
                             <i class="ph ph-check-circle alert-icon" aria-hidden="true"></i>

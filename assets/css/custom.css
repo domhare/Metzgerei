@@ -31,3 +31,7 @@
 .legal-text a { text-decoration: underline; text-underline-offset: 3px; }
 .legal-note { margin: 1.5rem 0; padding: 1.5rem; border-radius: 1rem; background: var(--color-bg-soft); }
 .legal-note p { margin: 0; }
+
+/* Durchgestrichen: Artikel, die es derzeit nicht gibt */
+s { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.megamenu-item.is-struck::after { text-decoration: line-through; }
